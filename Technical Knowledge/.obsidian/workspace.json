@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "AWS Generative AI/Domain 1 - Foundation Model Integration/1.1 - Analyze Requirements and Design/00 - Course Overview.md",
+                "file": "TJ - AWS Generative AI/Flashcards/0.1.1.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "00 - Course Overview"
+              "title": "0.1.1"
             }
           }
         ]
@@ -169,8 +169,19 @@
               "icon": "lucide-list",
               "title": "Outline"
             }
+          },
+          {
+            "id": "886e4814eb10d446",
+            "type": "leaf",
+            "state": {
+              "type": "review-queue-list-view",
+              "state": {},
+              "icon": "lucide-ghost",
+              "title": "review-queue-list-view"
+            }
           }
-        ]
+        ],
+        "currentTab": 5
       }
     ],
     "direction": "horizontal",
@@ -185,24 +196,47 @@
       "daily-notes:Open today's daily note": false,
       "templates:Insert template": false,
       "command-palette:Open command palette": false,
-      "bases:Create new base": false
+      "bases:Create new base": false,
+      "obsidian-spaced-repetition:Review flashcards": false
     }
   },
   "active": "abbc9dc31818cea1",
   "lastOpenFiles": [
-    "Welcome.md",
-    "AWS Generative AI/Domain 1 - Foundation Model Integration/1.1 - Analyze Requirements and Design/00 - Course Overview.md",
-    "AWS Generative AI/Domain 1 - Foundation Model Integration/1.1 - Analyze Requirements and Design/01 - Generative AI Fundamentals.md",
-    "AWS Generative AI/Domain 1 - Foundation Model Integration/1.1 - Analyze Requirements and Design/02 - Foundation Model Architecture.md",
-    "AWS Generative AI/Domain 1 - Foundation Model Integration/1.1 - Analyze Requirements and Design/03 - Amazon Bedrock Integration.md",
-    "AWS Generative AI/Domain 1 - Foundation Model Integration/1.1 - Analyze Requirements and Design/04 - Proof of Concept.md",
-    "AWS Generative AI/Domain 1 - Foundation Model Integration/1.1 - Analyze Requirements and Design/05 - Production Readiness.md",
-    "AWS Generative AI/Domain 1 - Foundation Model Integration/1.1 - Analyze Requirements and Design/06 - Well-Architected Framework.md",
-    "AWS Generative AI/Domain 1 - Foundation Model Integration/1.1 - Analyze Requirements and Design/07 - Standardized Components.md",
-    "AWS Generative AI/Domain 1 - Foundation Model Integration/1.1 - Analyze Requirements and Design/08 - Practical Implementation.md",
-    "AWS Generative AI/Domain 1 - Foundation Model Integration/1.1 - Analyze Requirements and Design/09 - Exam Revision.md",
-    "AWS Generative AI",
-    "AWS Generative AI/Domain 1 - Foundation Model Integration/1.1 - Analyze Requirements and Design",
-    "AWS Generative AI/Domain 1 - Foundation Model Integration"
+    "TJ - AWS Generative AI/Flashcards/0.1.1.md",
+    "TJ - AWS Generative AI/Flashcards/1.1.2 - Proof of Concept.md",
+    "TJ - AWS Generative AI/Notes/1.1.1 Creating Architectural Designs for GenAI Solutions.md",
+    "TJ - AWS Generative AI/Flashcards/1.1.2 Flashcards.md",
+    "TJ - AWS Generative AI/Flashcards/1.1.1 Flashcards.md",
+    "TJ - AWS Generative AI/Flashcards/1.1.3 Flashcards.md",
+    "TJ - AWS Generative AI/Notes/1.2.1 Assessing and Choosing Foundation Models.md",
+    "TJ - AWS Generative AI/Notes/1.1.3 Creating Standardized Technical Components.md",
+    "TJ - AWS Generative AI/Notes/1.1.2 Developing Proof-of-Concept Implementations.md",
+    "TJ - AWS Generative AI/Flashcards/1.2.1 Flashcards.md",
+    "TJ - AWS Generative AI/Questions/5.2.5 Questions.md",
+    "TJ - AWS Generative AI/Questions/4.3.1 Questions.md",
+    "TJ - AWS Generative AI/Questions/5.2.4 Questions.md",
+    "TJ - AWS Generative AI/Questions/5.2.3 Questions.md",
+    "TJ - AWS Generative AI/Questions/5.2.1 Questions.md",
+    "TJ - AWS Generative AI/Questions/5.2.2 Questions.md",
+    "TJ - AWS Generative AI/Questions/5.1.9 Questions.md",
+    "TJ - AWS Generative AI/Questions/5.1.8 Questions.md",
+    "TJ - AWS Generative AI/Questions/5.1.7 Questions.md",
+    "TJ - AWS Generative AI/Questions/5.1.6 Questions.md",
+    "TJ - AWS Generative AI/Questions/5.1.5 Questions.md",
+    "TJ - AWS Generative AI/Questions/5.1.4 Questions.md",
+    "TJ - AWS Generative AI/Questions/5.1.3 Questions.md",
+    "TJ - AWS Generative AI/Questions/5.1.2 Questions.md",
+    "TJ - AWS Generative AI/Questions/5.1.1 Questions.md",
+    "TJ - AWS Generative AI/Questions/4.3.6 Questions.md",
+    "TJ - AWS Generative AI/Questions",
+    "TJ - AWS Generative AI/Notes",
+    "TJ - AWS Generative AI/Source review",
+    "TJ - AWS Generative AI/Flashcards/All cards.tsv",
+    "TJ - AWS Generative AI/Flashcards",
+    "TJ - AWS Generative AI",
+    "AIP-C01",
+    "TJ - AIP-C01-Obsidian/AIP-C01",
+    "TJ - AIP-C01-Obsidian",
+    "AWS Generative AI"
   ]
 }

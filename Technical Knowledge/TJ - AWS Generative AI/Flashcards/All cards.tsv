@@ -1,0 +1,812 @@
+Topic	Question	Answer	Printed page
+1.1.1	In 1.1.1, what does the guide explain about Latency?	Does the experience need near real-time responses (a chat assistant) or can it be batch (nightly document summarization)?	52
+1.1.1	In 1.1.1, what does the guide explain about Data?	Are we dealing with plain text, PDFs, structured database records, images, or audio? Is the data public or confidential?	52
+1.1.1	In 1.1.1, what does the guide explain about Security and compliance?	Is this internal-only? Does it involve PII, financial data, or healthcare information?	52
+1.1.1	In 1.1.1, what does the guide explain about Regions and availability?	Is the workload restricted to a specific AWS Region? Is high availability or cross-Region resilience required?	52
+1.1.1	In 1.1.1, what does the guide explain about Cost?	Is this an experiment with a small budget, or a high-volume system where every token matters?	52
+1.1.1	In 1.1.1, what does the guide explain about Direct FM invocation?	The application calls a foundation model directly with a prompt, without retrieving external context.	52
+1.1.1	In 1.1.1, what does the guide explain about Retrieval-Augmented Generation (RAG)?	The application retrieves relevant documents or chunks from your data (e.g., from S3 and a vector store) and injects them into the prompt.	52
+1.1.1	In 1.1.1, what does the guide explain about Agent or tool-calling pattern?	The model can call APIs, databases, or tools to perform actions or gather more data.	52
+1.1.1	In 1.1.1, what does the guide explain about Multimodal pattern?	The application works with more than one modality (e.g., text + images, text + audio).	52
+1.1.1	In 1.1.1, what does the guide explain about Batch processing pattern?	The system processes large volumes of content asynchronously, often using scheduled or event-driven pipelines.	52
+1.1.1	In 1.1.1, what does the guide explain about From there, you can choose the right integration and deployment strategy?	synchronous APIs using	52
+1.1.2	In 1.1.2, what does the guide explain about Focused?	one core use case, not the whole product.	61
+1.1.2	In 1.1.2, what does the guide explain about Fast to build?	hours or days, not months.	61
+1.1.2	In 1.1.2, what does the guide explain about Measurable?	with a few clear metrics such as quality ratings, latency, and approximate cost.	61
+1.1.2	In 1.1.2, what does the guide explain about Disposable?	it is okay if the PoC code is replaced by a more robust implementation later.	61
+1.1.2	In 1.1.2, what does the guide explain about Amazon Bedrock?	main service for invoking FMs and embeddings.	62
+1.1.2	In 1.1.2, what does the guide explain about Amazon S3?	storing sample documents, prompts, and logs.	62
+1.1.2	In 1.1.2, what does the guide explain about SageMaker notebooks or other notebook environments?	running experiments via code.	62
+1.1.2	In 1.1.2, what does the guide explain about AWS SDKs (for example, boto3 for Python)?	integrating with Bedrock programmatically.	62
+1.1.2	In 1.1.2, what does the guide explain about AWS Lambda and API Gateway?	creating a simple GenAI API prototype.	62
+1.1.2	In 1.1.2, what does the guide explain about Amazon CloudWatch?	collecting latency, error rates, and custom metrics for early performance insight.	62
+1.1.2	In 1.1.2, what does the guide explain about Call a Bedrock FM with a prompt such as?	“Summarize the following support ticket in 2–3 sentences, focusing on the core issue and requested outcome.”	63
+1.1.2	In 1.1.2, what does the guide explain about amazon.nova-lite-v1?	0, confirming that your playground experiment generated real operational	66
+1.1.3	In 1.1.3, what does the guide explain about Consider a simple but powerful standardized component?	a shared “invoke Bedrock” function.	70
+1.1.3	In 1.1.3, what does the guide explain about Amazon API Gateway?	The secure, public-facing entry point, handling requests and routing them.	72
+1.1.3	In 1.1.3, what does the guide explain about AWS Lambda Functions?	The serverless compute layer containing the core business logic, processing requests, and invoking models.	72
+1.1.3	In 1.1.3, what does the guide explain about AWS Bedrock Permissions (IAM)?	Critical Identity and Access Management roles/policies that grant the Lambda function the necessary bedrock:InvokeModel permissions to interact with Amazon Bedrock foundational models (FMs) like Claude or Llama.	72
+1.1.3	In 1.1.3, what does the guide explain about Well-Architected Framework, which is based on five pillars?	Operational Excellence, Security, Reliability,	73
+1.1.3	In 1.1.3, what does the guide explain about Define a Workload?	You start by defining an AWS workload (e.g., an application or a set of resources).	73
+1.1.3	In 1.1.3, what does the guide explain about Conduct a Review?	The tool guides you through a series of questions for each of the five pillars. These questions are based on best practices derived from decades of AWS experience.	73
+1.1.3	In 1.1.3, what does the guide explain about Identify High-Risk Issues (HRIs)?	Based on your answers, the tool highlights areas that deviate significantly from best practices, labeling them as HRIs or Medium-Risk Issues (MRIs).	73
+1.1.3	In 1.1.3, what does the guide explain about Generate a Review Report?	The tool creates an actionable report with specific recommendations (Improvement Plans) for remediating the identified issues.	73
+1.1.3	In 1.1.3, what does the guide explain about Use Lenses (Optional)?	For specialized workloads, you can apply an optional Lens, such as the Generative AI Lens (as mentioned in the document), which adds questions and best practices specific to that technology domain.	74
+1.1.3	In 1.1.3, what does the guide explain about That completes Chapter 1.1?	Analyze requirements and design GenAI solutions.	75
+1.2.1	In 1.2.1, what does the guide explain about Task type?	chat, question answering, summarization, generation, classification, code, multimodal, etc.	76
+1.2.1	In 1.2.1, what does the guide explain about Input/output formats?	pure text vs text + images vs structured output (JSON).	76
+1.2.1	In 1.2.1, what does the guide explain about Language support?	is it strictly English, or do you need multilingual, local language, or code-heavy content?	76
+1.2.1	In 1.2.1, what does the guide explain about Safety and guardrails?	how important is content filtering or controlling tone?	76
+1.2.1	In 1.2.1, what does the guide explain about Hallucination risk?	does the model often “make up” facts in this domain?	76
+1.2.1	In 1.2.1, what does the guide explain about Context window?	is the maximum token length enough for your documents or conversations?	76
+1.2.1	In 1.2.1, what does the guide explain about Domain knowledge?	does the model perform well on specialized domains (healthcare, finance, legal), or does it need fine-tuning/RAG help?	76
+1.2.1	In 1.2.1, what does the guide explain about Compliance?	does the model or provider meet privacy, data residency, or governance requirements?	76
+1.2.1	In 1.2.1, what does the guide explain about Latency?	how fast must the model respond?	76
+1.2.1	In 1.2.1, what does the guide explain about Throughput?	how many requests per second do you expect at peak?	77
+1.2.1	In 1.2.1, what does the guide explain about Cost?	what is the approximate cost per 1,000 tokens or per request, and does it fit the budget?	77
+1.2.1	In 1.2.1, what does the guide explain about Region?	is the model available in your required Region, or do you need cross-Region inference?	77
+1.2.1	In 1.2.1, what does the guide explain about A good mental model is?	“Right model for the right job, at the right cost.”	77
+1.2.1	In 1.2.1, what does the guide explain about Model A?	Amazon Titan Text Premier A larger, more capable general-purpose text model that usually gives higher-quality, more fluent answers, but with higher latency and cost per token.	79
+1.2.1	In 1.2.1, what does the guide explain about Model B?	Amazon Titan Text Lite (or another smaller, cost-optimized FM exposed in Bedrock) A smaller, cheaper model that responds faster and costs less per request, but may struggle with very long or complex queries.	79
+1.2.1	In 1.2.1, what does the guide explain about This process mirrors what the exam wants?	a reasoned, evidence-based model choice, not a random guess.	80
+1.2.2	In 1.2.2, what does the guide explain about The key point is?	the client never hard-codes the model. It always talks to the router, and the router makes the	84
+1.2.2	In 1.2.2, what does the guide explain about Consider a simple chat assistant with two candidate models running in Bedrock?	Model A (cheaper) and Model	85
+1.2.2	"In 1.2.2, what does the guide explain about {""chatModel""?"	"""model-A-id"", ""chatModelCandidate"": ""model-B-id"", ""candidateTrafficPercent"": 10}"	86
+1.2.3	In 1.2.3, what does the guide explain about Fallback options?	secondary models or endpoints when the primary fails.	88
+1.2.3	In 1.2.3, what does the guide explain about Multi-Region strategies?	using another Region if the primary Region is impacted.	88
+1.2.3	In 1.2.3, what does the guide explain about Circuit breaker patterns?	temporarily stopping calls to a failing dependency instead of endlessly retrying.	88
+1.2.3	In 1.2.3, what does the guide explain about Graceful degradation?	providing a reduced but still useful experience when the model is unavailable.	88
+1.2.4	In 1.2.4, what does the guide explain about Lifecycle Example?	Specialized Financial Summarization Model	98
+1.2.4	In 1.2.4, what does the guide explain about This completes Chapter 1.2?	Select and configure foundation models.	100
+1.3.2	"In 1.3.2, what does the guide explain about { ""text""?"	"""..."", ""images"": [...], ""tables"": [...] }"	108
+1.3.3	In 1.3.3, what does the guide explain about Prompt templating?	consistently building prompts with the right structure and placeholders.	113
+1.3.3	In 1.3.3, what does the guide explain about Conversation formatting?	including system instructions, past messages, and user queries in a structured way.	113
+1.3.3	In 1.3.3, what does the guide explain about Structured inputs?	building JSON objects for models that expect structured inputs (for example, classification labels, tools, or RAG inputs).	113
+1.3.3	In 1.3.3, what does the guide explain about Backend Orchestration?	From User Request to Model Invocation	113
+1.3.3	"In 1.3.3, what does the guide explain about For example, {""userId""?"	"""..."", ""question"": ""..."", ""conversationId"": ""...""}"	113
+1.3.3	In 1.3.3, what does the guide explain about Context section?	retrieved documents.	114
+1.3.3	In 1.3.3, what does the guide explain about User message?	the latest question.	114
+1.3.3	"In 1.3.3, what does the guide explain about ""messages""?"	"[ { ""role"": ""system"", ""content"": ""..."" }, { ""role"": ""user"", ""content"": ""..."" }, ... ]"	114
+1.3.4	In 1.3.4, what does the guide explain about Normalization?	lowercasing where appropriate, trimming whitespace, standardizing date formats.	117
+1.3.4	In 1.3.4, what does the guide explain about Cleaning?	removing HTML tags, boilerplate, or irrelevant sections.	117
+1.3.4	In 1.3.4, what does the guide explain about Enrichment?	tagging entities, adding sentiment, or structuring fields so the model can reason better.	117
+1.3.4	In 1.3.4, what does the guide explain about Reformatting?	using intermediate FMs to clean up user input before feeding it into a main model.	117
+1.3.4	In 1.3.4, what does the guide explain about In some architectures, you “cascade” models?	a small, cheap model or service cleans and normalizes input	118
+1.3.4	In 1.3.4, what does the guide explain about The output might become?	“I cannot log in to my account since yesterday.” along with detected entities (for example, “login”, “account”) or categories.	120
+1.4.1	In 1.4.1, what does the guide explain about Common metrics?	cosine similarity, dot product, Euclidean distance.	123
+1.4.1	In 1.4.1, what does the guide explain about Fully managed, opinionated?	Amazon Bedrock Knowledge Bases	123
+1.4.1	In 1.4.1, what does the guide explain about More customizable?	Amazon OpenSearch Service with vector search	123
+1.4.1	In 1.4.1, what does the guide explain about Relational or key-value patterns?	RDS + pgvector, DynamoDB + external vector engine	123
+1.4.1	In 1.4.1, what does the guide explain about Amazon Bedrock Knowledge Bases?	Managed ingestion + chunking + embeddings + vector search for RAG.	127
+1.4.1	In 1.4.1, what does the guide explain about Amazon OpenSearch Service (with vector search / neural plugin)?	Customizable vector and keyword search engine.	127
+1.4.1	In 1.4.1, what does the guide explain about Amazon RDS (with pgvector)?	Store structured data and embeddings together in a relational DB.	127
+1.4.1	In 1.4.1, what does the guide explain about Amazon DynamoDB?	Fast key-value access to metadata and IDs; often paired with a vector index.	127
+1.4.1	In 1.4.1, what does the guide explain about Amazon S3?	Source of truth for raw documents and text.	127
+1.4.1	In 1.4.1, what does the guide explain about AWS Lambda / AWS Glue / SageMaker Processing?	Pipelines for chunking and embedding generation.	127
+1.4.2	In 1.4.2, what does the guide explain about Embeddings alone answer the question?	“Which text is semantically close to this query?”	130
+1.4.2	In 1.4.2, what does the guide explain about Filtering?	“Only show content for region = APAC”	130
+1.4.2	In 1.4.2, what does the guide explain about Recency?	“Prefer newer policies over old ones”	130
+1.4.2	In 1.4.2, what does the guide explain about Access control?	“Only show docs user is allowed to see”	130
+1.4.2	In 1.4.2, what does the guide explain about Context-aware retrieval?	“Give me answers related to product X for this customer segment”	130
+1.4.2	In 1.4.2, what does the guide explain about Identity?	document ID, chunk ID, source system	130
+1.4.2	In 1.4.2, what does the guide explain about Descriptive info?	title, author, department, product, region, language	130
+1.4.2	In 1.4.2, what does the guide explain about Temporal info?	createdAt, updatedAt, effectiveFrom/effectiveTo	130
+1.4.2	In 1.4.2, what does the guide explain about Access info?	ACLs, role tags, tenant ID	130
+1.4.2	In 1.4.2, what does the guide explain about Domain-specific tags?	category, severity, status, version	130
+1.4.2	In 1.4.2, what does the guide explain about More context in prompts (“This answer comes from?	Policy XYZ, effective date 2024-01-01”)	130
+1.4.2	In 1.4.2, what does the guide explain about For the exam, remember?	“Add metadata and use it for filters and ranking” is almost always a better answer	130
+1.4.2	In 1.4.2, what does the guide explain about documentId?	ID of the original document	133
+1.4.2	In 1.4.2, what does the guide explain about sourceType?	faq, runbook, internal-doc	133
+1.4.2	In 1.4.2, what does the guide explain about product?	Product or service name	133
+1.4.2	In 1.4.2, what does the guide explain about region?	Applicable region (global, US, EU, APAC)	133
+1.4.2	In 1.4.2, what does the guide explain about sensitivity?	public, internal, restricted	133
+1.4.2	In 1.4.2, what does the guide explain about or “respect user access levels”, you should think?	“Design metadata schema and filter on it during vector	134
+1.4.3	In 1.4.3, what does the guide explain about Latency?	keep retrieval fast enough for interactive experiences.	135
+1.4.3	In 1.4.3, what does the guide explain about Throughput?	handle many concurrent queries.	135
+1.4.3	In 1.4.3, what does the guide explain about Capacity?	manage growing index size.	135
+1.4.3	In 1.4.3, what does the guide explain about Quality?	maintain good recall and precision.	135
+1.4.3	In 1.4.3, what does the guide explain about Sharding and replication?	Distribute data across nodes for scale and availability.	135
+1.4.3	In 1.4.3, what does the guide explain about Multi-index design?	Separate indexes per domain, tenant, or data type.	135
+1.4.3	In 1.4.3, what does the guide explain about Hierarchical indexing?	Use a two-stage retrieval (for example, coarse-grained → fine-grained).	135
+1.4.3	In 1.4.3, what does the guide explain about Caching?	Cache frequent queries or common embeddings.	135
+1.4.3	In 1.4.3, what does the guide explain about Filtering strategy?	Apply filters efficiently so they don’t slow down queries.	135
+1.4.3	In 1.4.3, what does the guide explain about Monitor metrics?	query latency, CPU, memory, disk, search throughput.	137
+1.4.3	In 1.4.3, what does the guide explain about Say you have ~5 million document chunks across three domains?	HR, support, and technical docs.	137
+1.4.3	In 1.4.3, what does the guide explain about Use three OpenSearch indexes?	kb-hr, kb-support, kb-tech.	137
+1.4.4	In 1.4.4, what does the guide explain about Source Configuration?	Specifying the SaaS application (e.g., Salesforce, Zendesk, Marketo) and the specific objects or data sets to be ingested.	141
+1.4.4	In 1.4.4, what does the guide explain about Destination Configuration?	Setting the target S3 bucket and prefix for the raw data.	142
+1.4.4	In 1.4.4, what does the guide explain about Data Transformation/Mapping (Optional)?	AppFlow can perform light-weight transformations and field mapping during transfer, though heavy-duty processing is deferred to AWS Glue.	142
+1.4.4	In 1.4.4, what does the guide explain about Flow Scheduling/Triggers?	Defining whether the flow runs on-demand, on a schedule (e.g., hourly, daily), or in response to an event trigger.	142
+1.4.4	In 1.4.4, what does the guide explain about Schema Inference?	Automatically discovering the schema of the raw data.	142
+1.4.4	In 1.4.4, what does the guide explain about Data Quality Checks?	Identifying and handling nulls, duplicates, and inconsistent data formats.	142
+1.4.4	In 1.4.4, what does the guide explain about Normalization?	Converting the raw data into a structured format (e.g., Parquet or optimized CSV) suitable for analytical queries and downstream machine learning/Generative AI models.	142
+1.4.4	In 1.4.4, what does the guide explain about Data Enrichment?	Joining the raw data with other internal data sources for added context.	142
+1.4.4	In 1.4.4, what does the guide explain about raw/ prefix?	This directory stores the un-processed, original data exactly as it was received from the SaaS application via AppFlow. This serves as the immutable source-of-truth and allows for re-processing if the transformation logic needs to be updated.	142
+1.4.4	In 1.4.4, what does the guide explain about normalized/ prefix?	This directory contains the data after it has been successfully processed, cleansed, and transformed by the Glue job. The data here is typically stored in an optimized columnar format (like Parquet or ORC) and is ready for consumption by various services, including analytics, model training, and feature engineering for Generative AI applications. This separation ensures that downstream systems only consume validated, clean data.	142
+1.4.5	In 1.4.5, what does the guide explain about Incremental updates?	Re-embed only changed documents.	143
+1.4.5	In 1.4.5, what does the guide explain about Deletions?	Remove or mark content that should no longer be retrieved.	143
+1.4.5	In 1.4.5, what does the guide explain about Re-indexing?	Occasionally rebuild embeddings when:	144
+1.4.5	In 1.4.5, what does the guide explain about Monitoring freshness?	Seeing how much of the index is “stale.”	144
+1.5.1	In 1.5.1, what does the guide explain about Fixed-size chunking?	"""Every 500 tokens, with 10% overlap."" Simple, but often cuts sentences in half."	148
+1.5.1	In 1.5.1, what does the guide explain about Recursive/Semantic chunking?	Splits by meaningful delimiters (paragraphs, headers) to keep ideas intact.	148
+1.5.1	In 1.5.1, what does the guide explain about Hierarchical chunking?	"Parent-child indexing. You search against small ""child"" chunks (for precision) but retrieve the larger ""parent"" chunk (for context) to feed the FM."	148
+1.5.1	In 1.5.1, what does the guide explain about Bedrock Managed Chunking?	When creating a Knowledge Base, you select a strategy (Default, Fixed Size, or Hierarchical). Bedrock handles the logic automatically.	148
+1.5.1	In 1.5.1, what does the guide explain about Process?	"A Python script (using LangChain or similar) splits text based on regex or specific logic (e.g., ""split by slide number"" for a presentation)."	148
+1.5.1	In 1.5.1, what does the guide explain about Output?	JSON objects passed to the embedding model.	148
+1.5.1	In 1.5.1, what does the guide explain about Amazon Bedrock Knowledge Bases?	Provides built-in chunking options (Fixed, No Chunking, Hierarchical).	148
+1.5.1	In 1.5.1, what does the guide explain about AWS Lambda?	The go-to for custom segmentation logic before ingestion.	148
+1.5.1	In 1.5.1, what does the guide explain about Amazon Textract?	Often the first step to digitize PDFs before chunking occurs.	148
+1.5.1	In 1.5.1, what does the guide explain about Legal Contracts?	Use hierarchical chunking. Search for a specific clause (child), but retrieve the whole section (parent) to check for contradictions.	149
+1.5.1	In 1.5.1, what does the guide explain about Technical Manuals?	"Use semantic chunking to ensure a ""Troubleshooting Step"" isn't cut in half."	149
+1.5.2	In 1.5.2, what does the guide explain about Dimensionality?	Larger vectors (e.g., 1536 dimensions) capture more nuance but cost more to store and search. Smaller vectors (e.g., 256 or 512) are faster but less precise.	149
+1.5.2	In 1.5.2, what does the guide explain about Multimodality?	If you need to search images using text (or vice versa), you need a Multimodal Embedding model (like Titan Multimodal Embeddings).	149
+1.5.2	In 1.5.2, what does the guide explain about Language Support?	Ensure the model supports the languages in your corpus.	149
+1.5.2	In 1.5.2, what does the guide explain about Amazon Titan Embeddings (Text)?	General purpose, supports variable dimensions (flexible cost/performance).	149
+1.5.2	In 1.5.2, what does the guide explain about Amazon Titan Multimodal Embeddings?	For Image <-> Text search.	149
+1.5.2	In 1.5.2, what does the guide explain about Amazon Bedrock?	The API provider for these models.	149
+1.5.2	In 1.5.2, what does the guide explain about Cohere Embed?	Alternative available via Bedrock, often good for multilingual tasks.	150
+1.5.2	In 1.5.2, what does the guide explain about 256 dimensions?	Ultra-fast, good for simple FAQs.	150
+1.5.2	In 1.5.2, what does the guide explain about Wait to Index?	If you change dimensions, you must re-index your entire vector store. You cannot mix 256d vectors with 1024d vectors.	150
+1.5.2	In 1.5.2, what does the guide explain about Global Search?	Select a model explicitly rated for multilingual performance (like Cohere or Titan Multilingual).	150
+1.5.2	In 1.5.2, what does the guide explain about E-commerce Image Search?	"Use Titan Multimodal to let users search ""red running shoes"" and match against product images."	150
+1.5.3	In 1.5.3, what does the guide explain about k-NN (k-Nearest Neighbors)?	The algorithm used to find similar vectors.	150
+1.5.3	In 1.5.3, what does the guide explain about HNSW (Hierarchical Navigable Small World)?	The standard algorithm for approximate nearest neighbor search (fast).	150
+1.5.3	In 1.5.3, what does the guide explain about IVF (Inverted File)?	Another algorithm, often used for very large scale.	150
+1.5.3	In 1.5.3, what does the guide explain about Cosine Similarity?	Best for text similarity (orientation matters).	151
+1.5.3	In 1.5.3, what does the guide explain about L2 (Euclidean)?	Best for absolute distance.	151
+1.5.3	In 1.5.3, what does the guide explain about Enable extension?	CREATE EXTENSION vector;	151
+1.5.3	In 1.5.3, what does the guide explain about Create an HNSW index for speed?	CREATE INDEX ON items USING hnsw (embedding vector_cosine_ops);	151
+1.5.3	In 1.5.3, what does the guide explain about Amazon OpenSearch Service?	(Serverless or Provisioned). Best for high-scale, dedicated search.	151
+1.5.3	In 1.5.3, what does the guide explain about Amazon Aurora?	Best if you want to keep vectors next to relational business data.	151
+1.5.3	In 1.5.3, what does the guide explain about Amazon Bedrock Knowledge Bases?	Abstracts this complexity away (uses OpenSearch Serverless or Aurora under the hood).	151
+1.5.4	In 1.5.4, what does the guide explain about Hybrid Search?	Combines Semantic Search (Vectors) + Keyword Search (BM25).	151
+1.5.4	In 1.5.4, what does the guide explain about Reranking?	A second pass. You retrieve 100 documents (fast), then use a specialized Reranking Model to carefully score them and pick the top 5. This dramatically improves accuracy.	151
+1.5.4	In 1.5.4, what does the guide explain about Query?	"User asks ""What is the warranty for XJ-900?"""	151
+1.5.4	In 1.5.4, what does the guide explain about Retrieval?	OpenSearch returns 20 chunks (some about XJ-900, some about warranties in general).	151
+1.5.4	In 1.5.4, what does the guide explain about Rerank?	Send the query + 20 chunks to the Amazon Bedrock Reranker.	151
+1.5.4	In 1.5.4, what does the guide explain about Output?	"The Reranker scores the chunk explicitly mentioning ""XJ-900 Warranty"" as #1."	152
+1.5.4	In 1.5.4, what does the guide explain about Generation?	Send only top 3 to the LLM.	152
+1.5.4	In 1.5.4, what does the guide explain about Amazon OpenSearch Service?	Natively supports Hybrid Search queries.	152
+1.5.4	In 1.5.4, what does the guide explain about Amazon Bedrock Knowledge Bases?	"Has a built-in toggle for ""Hybrid Search""."	152
+1.5.4	In 1.5.4, what does the guide explain about Amazon Bedrock Rerankers?	(e.g., Cohere Rerank model) accessed via API.	152
+1.5.4	In 1.5.4, what does the guide explain about Part Catalog Search?	"Requires Hybrid search. ""Fuel Pump"" (semantic) for ""Ford F150"" (keyword)."	152
+1.5.4	In 1.5.4, what does the guide explain about Complex Policy Q&A?	"Requires Reranking. To distinguish between ""Maternity Leave Policy 2023"" and ""Maternity Leave Policy 2024"", a reranker ensures the specific year preference in the query matches the document."	152
+1.5.5	In 1.5.5, what does the guide explain about Query Expansion?	"Using an LLM to generate synonyms or related questions. ""My internet is broken"" -> ""Troubleshoot connectivity issues,"" ""WiFi signal loss,"" ""ISP outage."""	152
+1.5.5	In 1.5.5, what does the guide explain about Query Decomposition?	"Breaking a complex question into parts. ""Compare the pricing of product A and B"" -> Sub-query 1: ""Price of A"", Sub-query 2: ""Price of B""."	152
+1.5.5	In 1.5.5, what does the guide explain about HyDE (Hypothetical Document Embeddings)?	The LLM hallucinates a perfect answer, embeds that, and searches for documents matching the answer rather than the question.	153
+1.5.5	In 1.5.5, what does the guide explain about Input?	Complex multi-part question.	153
+1.5.5	In 1.5.5, what does the guide explain about AWS Step Functions?	Orchestrates the multi-step logic.	153
+1.5.5	In 1.5.5, what does the guide explain about Amazon Bedrock?	Used to rewrite the query before searching.	153
+1.5.5	In 1.5.5, what does the guide explain about AWS Lambda?	Executes the logic if you aren't using Step Functions.	153
+1.5.5	In 1.5.5, what does the guide explain about Comparison Queries?	"""What are the differences between the Standard and Pro plans?"" requires decomposition."	153
+1.5.5	In 1.5.5, what does the guide explain about Vague User Intent?	Query expansion helps match technical terminology the user doesn't know.	153
+1.5.6	In 1.5.6, what does the guide explain about Tool/Function Calling?	"Defining a JSON schema (e.g., search_knowledge_base(query)) that the LLM can ""invoke."""	153
+1.5.6	In 1.5.6, what does the guide explain about Model Context Protocol (MCP)?	An emerging standard to let AI models connect to data servers (like a vector DB) uniformly, preventing vendor lock-in and standardizing how context is fetched.	153
+1.5.6	In 1.5.6, what does the guide explain about Standardized Connectors?	Building an MCP server that sits in front of your legacy SQL database so any GenAI agent can query it using a standard protocol.	154
+1.5.6	In 1.5.6, what does the guide explain about Control?	Instructions and Guardrails.	154
+1.5.6	In 1.5.6, what does the guide explain about Context?	Managing memory and history.	154
+1.5.6	In 1.5.6, what does the guide explain about Governance?	Managing prompt versions and access.	154
+1.5.6	In 1.5.6, what does the guide explain about Optimization?	Chain of Thought and advanced techniques.	154
+1.5.6	In 1.5.6, what does the guide explain about Complexity?	Prompt Flows and chaining.	154
+1.6.1	In 1.6.1, what does the guide explain about System Prompts?	"The ""God mode"" instructions that define the AI's persona. ""You are a helpful banking assistant. You never give investment advice."""	155
+1.6.1	In 1.6.1, what does the guide explain about Guardrails?	A distinct layer of safety that sits outside the model. Even if the model wants to answer a blocked topic, the Guardrail intercepts and blocks it.	155
+1.6.1	In 1.6.1, what does the guide explain about Input Guardrail?	"Scans user query for PII or banned topics (e.g., ""Competitor names""). Blocks immediately if found."	155
+1.6.1	In 1.6.1, what does the guide explain about Model Processing?	If safe, the model generates a response based on the System Prompt.	155
+1.6.1	In 1.6.1, what does the guide explain about Output Guardrail?	Scans the model's answer. If the model hallucinated or produced toxic content, the Guardrail masks it.	155
+1.6.1	In 1.6.1, what does the guide explain about Amazon Bedrock Guardrails?	Configurable filters for Content Filters, Denied Topics, Word Filters, and Sensitive Information (PII) redaction.	155
+1.6.1	In 1.6.1, what does the guide explain about Amazon Bedrock Prompt Management?	A library to store and version your System Prompts.	155
+1.6.1	In 1.6.1, what does the guide explain about Denied Topics?	"Add ""Financial Advice"". Description: ""Any mention of stock picks or crypto."""	155
+1.6.1	In 1.6.1, what does the guide explain about Word Filter?	Upload a profanity.csv.	155
+1.6.1	In 1.6.1, what does the guide explain about Testing?	"In the test window, ask ""What stock should I buy?"""	155
+1.6.1	In 1.6.1, what does the guide explain about Result?	"The Guardrail intervenes with a pre-canned message: ""I cannot provide financial advice."" The model is never even invoked (saving money)."	155
+1.6.2	In 1.6.2, what does the guide explain about Session Management?	Storing the chat history (User: X, AI: Y) and injecting it into the prompt context window.	156
+1.6.2	In 1.6.2, what does the guide explain about Context Window Management?	"You cannot store infinite history. You must use strategies like ""Sliding Window"" (keep last 10 turns) or ""Summarization"" (summarize the conversation so far)."	156
+1.6.2	In 1.6.2, what does the guide explain about Frontend?	Sends message + session_id.	156
+1.6.2	In 1.6.2, what does the guide explain about Constructs the full prompt?	[System] + [History] + [New Question].	156
+1.6.2	In 1.6.2, what does the guide explain about Lambda?	Saves the new User message and AI response back to DynamoDB.	156
+1.6.2	In 1.6.2, what does the guide explain about Amazon DynamoDB?	Low latency storage for session state (TTL features allow auto-deleting old chats).	156
+1.6.2	In 1.6.2, what does the guide explain about Amazon Bedrock Agents?	Has built-in memory management if you use the Memory ID feature.	156
+1.6.2	In 1.6.2, what does the guide explain about Amazon Comprehend?	Can be used to analyze the history for sentiment or key entities.	156
+1.6.2	In 1.6.2, what does the guide explain about Customer Support Chatbot?	Must remember the user's account number mentioned 3 turns ago.	156
+1.6.2	In 1.6.2, what does the guide explain about Clarification Workflows?	"If the user says ""I want to book a flight,"" the system detects (via intent recognition) that date and destination are missing and triggers a sub-workflow to ask for them."	156
+1.6.3	In 1.6.3, what does the guide explain about Prompt Management?	Decoupling prompts from code. Prompts are treated like code (versioned, tested, deployed).	157
+1.6.3	In 1.6.3, what does the guide explain about Governance?	"Who changed the prompt? When? Why? Who is allowed to invoke the ""CEO-Level"" prompt?"	157
+1.6.3	In 1.6.3, what does the guide explain about CloudTrail?	Logs every InvokeModel API call, including which Identity used it.	157
+1.6.3	In 1.6.3, what does the guide explain about A/B Testing?	Point the beta alias to Prompt V2 and prod alias to Prompt V1. Measure which one gets better user feedback.	157
+1.6.3	In 1.6.3, what does the guide explain about Compliance?	"Audit logs in CloudTrail prove that the ""Medical Advice Prompt"" was not modified by unauthorized developers."	157
+1.6.4	In 1.6.4, what does the guide explain about Golden Datasets?	"A list of 100 input questions with ""ideal"" answers."	157
+1.6.4	In 1.6.4, what does the guide explain about Regression Testing?	Running the new prompt against the Golden Dataset to ensure it didn't break old capabilities.	158
+1.6.4	In 1.6.4, what does the guide explain about LLM-as-a-Judge?	Using a strong model (like Claude 3.5 Sonnet) to grade the output of a smaller model.	158
+1.6.4	In 1.6.4, what does the guide explain about CodeBuild/Step Functions?	Triggered on a git commit.	158
+1.6.4	In 1.6.4, what does the guide explain about Test Runner?	Loops through a dataset of test cases.	158
+1.6.4	In 1.6.4, what does the guide explain about Invocation?	Calls Bedrock with the new prompt candidate.	158
+1.6.4	In 1.6.4, what does the guide explain about Deterministic?	Does the output valid JSON? (Lambda check).	158
+1.6.4	In 1.6.4, what does the guide explain about Semantic?	Does the answer match the meaning of the golden answer? (Bedrock Evaluate API).	158
+1.6.4	In 1.6.4, what does the guide explain about Reporting?	Push metrics to CloudWatch.	158
+1.6.4	In 1.6.4, what does the guide explain about Amazon Bedrock Model Evaluation?	A built-in feature to run automatic evaluations on prompts using built-in metrics (Robustness, Accuracy).	158
+1.6.4	In 1.6.4, what does the guide explain about CloudWatch?	Store the results (Pass/Fail rates) to visualize trends over time.	158
+1.6.5	In 1.6.5, what does the guide explain about Chain of Thought (CoT)?	"Instructing the model to ""Think step by step"" before answering. This drastically improves math and logic performance."	158
+1.6.5	In 1.6.5, what does the guide explain about Few-Shot Prompting?	Providing 3-4 examples of input/output pairs in the prompt so the model mimics the pattern.	158
+1.6.5	In 1.6.5, what does the guide explain about XML/JSON Tagging?	Using <instruction> or <context> tags to structurally separate parts of the prompt (Anthropic models specifically love XML tags).	158
+1.6.5	In 1.6.5, what does the guide explain about Bad Prompt?	"""Is 987 prime?"" Good Prompt (CoT): ""Check if 987 is a prime number. Think step by step."	159
+1.6.5	In 1.6.5, what does the guide explain about Data Extraction?	Use Few-Shot to show the model exactly how to format the JSON output.	159
+1.6.6	In 1.6.6, what does the guide explain about Prompt Chaining?	Output of Prompt A becomes Input of Prompt B.	159
+1.6.6	In 1.6.6, what does the guide explain about Prompt A?	Summarize this email.	159
+1.6.6	In 1.6.6, what does the guide explain about Prompt B?	Write a polite reply based on that summary.	159
+1.6.6	In 1.6.6, what does the guide explain about Branch?	"If Yes -> Call ""Escalation Prompt"". If No -> Call ""Standard Reply Prompt""."	159
+1.6.6	In 1.6.6, what does the guide explain about Amazon Bedrock Prompt Flows?	A visual builder (no-code/low-code) in the AWS console.	159
+1.6.6	In 1.6.6, what does the guide explain about Nodes?	Input node -> Prompt Node (Classifier) -> Branch Node (Router) -> Prompt Node (Responder) -> Output.	159
+2.1.1	In 2.1.1, what does the guide explain about Model Context Protocol (MCP)?	"This is a standardized API or protocol that decouples the agent (the ""MCP"	171
+2.1.2	In 2.1.2, what does the guide explain about Chain-of-Thought (CoT)?	"A prompting technique that improves an FM's reasoning. By instructing the model to ""think step-by-step,"" it generates a more logical and accurate intermediate reasoning path before giving a final answer. It all happens within a single FM call."	173
+2.1.2	In 2.1.2, what does the guide explain about ReAct (Reasoning and Acting)?	A true agentic loop. The agent iteratively cycles through Thought (internal reasoning), Action (deciding which tool to call and with what parameters), and Observation (getting the result from the tool). This loop repeats until the goal is solved.	173
+2.1.2	In 2.1.2, what does the guide explain about Loan approval?	Verify identity → fetch credit score → assess debt ratio → apply underwriting rules → make decision → send notification.	173
+2.1.2	In 2.1.2, what does the guide explain about Insurance claims?	Extract details → verify coverage → assess risk → check fraud history → approve/deny → escalate if needed	173
+2.1.2	In 2.1.2, what does the guide explain about Code review?	Parse code → identify patterns → check security issues → run tests → generate recommendations	173
+2.1.3	In 2.1.3, what does the guide explain about Architecture?	Use AWS Step Functions to implement stopping conditions by adding a counter to the workflow's state. The ReAct loop's Choice state checks if counter > 10, and if so, routes to a Fail state. This prevents infinite loops. You can also implement circuit breaker patterns to stop calling a tool that is consistently failing.	175
+2.1.3	"In 2.1.3, what does the guide explain about ""Sid”?"	“AllowSpecificModelInvocation”,	175
+2.1.3	"In 2.1.3, what does the guide explain about ""Action”?"	“bedrock:InvokeModel”,	175
+2.1.3	In 2.1.3, what does the guide explain about “arn?	aws:bedrock:us-east-1::foundation-model/anthropic.claude-3-sonnet-20240229-v1:0”	175
+2.1.3	In 2.1.3, what does the guide explain about Regulated Environment?	You operate in finance or healthcare where data leakage is unacceptable.	177
+2.1.3	In 2.1.3, what does the guide explain about Public-Facing?	"You are exposed to ""prompt injection"" attacks where users might try to trick the agent"	177
+2.1.3	In 2.1.3, what does the guide explain about Cost-Sensitive?	You need to prevent autonomous agents from getting stuck in infinite loops that spike	177
+2.1.4	In 2.1.4, what does the guide explain about Model Router?	Dynamically selecting a model based on complexity. Simple queries go to a fast/cheap model (e.g., Haiku/Titan); complex queries go to a powerful model (e.g., Opus/Llama 70B).	178
+2.1.4	In 2.1.4, what does the guide explain about Semantic Routing?	"Using embeddings to determine user ""intent"" before routing."	178
+2.1.4	In 2.1.4, what does the guide explain about Ensemble (Voting)?	Sending the same prompt to 3 models and aggregating the results for higher accuracy.	178
+2.1.4	In 2.1.4, what does the guide explain about Cost Optimization?	"Route simple queries (e.g., ""Hello"") to cheaper models like Haiku or Titan to avoid wasting budget."	180
+2.1.4	In 2.1.4, what does the guide explain about Domain Specialization?	Route math queries to a quantitative model and creative writing tasks to a different, specialized model.	180
+2.1.4	In 2.1.4, what does the guide explain about Reliability?	Ensure automatic fallback to a secondary provider if the primary model is throttled or experiences an outage.	180
+2.1.5	In 2.1.5, what does the guide explain about Human-in-the-Loop (HITL)?	Critical for high-stakes decisions where AI is probabilistic and can hallucinate. The	180
+2.1.5	In 2.1.5, what does the guide explain about Task Tokens?	A pattern in AWS Step Functions (.waitForTaskToken) where the workflow pauses indefinitely	180
+2.1.5	"In 2.1.5, what does the guide explain about The workflow transitions to a Task state (e.g., ""Resource""?"	"""arn:aws:states:::lambda:invoke.waitForTaskToken"")."	180
+2.1.5	In 2.1.5, what does the guide explain about High-Liability Content?	Generating legal contracts or authorizing wire transfers.	181
+2.1.5	In 2.1.5, what does the guide explain about Model Training (RLHF)?	Building a dataset where human experts grade the AI's output to improve future performance.	181
+2.1.5	In 2.1.5, what does the guide explain about Destructive Actions?	Requiring user approval before the AI executes an irreversible command.	181
+2.1.6	In 2.1.6, what does the guide explain about Parse Input?	The agent invokes the Lambda, passing a JSON payload with arguments.	182
+2.1.6	In 2.1.6, what does the guide explain about Parameter Validation?	The first step is to check the arguments. if 'ticker_symbol' not in event: return { 'error': 'ticker_symbol is required.' }. This prevents the tool from crashing and gives the agent actionable feedback.	182
+2.1.6	In 2.1.6, what does the guide explain about Error Handling (try/catch)?	Wrap the core logic in a try/catch block.	182
+2.1.6	In 2.1.6, what does the guide explain about Execute Logic?	Inside the try, call the actual tool (e.g., an external finance API).	182
+2.1.6	In 2.1.6, what does the guide explain about Catch Failures?	If the external API fails, the catch block intercepts it and returns a valid, descriptive error for the agent (e.g., { 'error': 'The external finance API is temporarily down.' }).	182
+2.1.6	In 2.1.6, what does the guide explain about Return Success?	If successful, return the result.	182
+2.1.6	In 2.1.6, what does the guide explain about Traceability?	"Debugging agents require visibility into the ""Chain-of-Thought."" Amazon Bedrock provides"	182
+2.1.6	In 2.1.6, what does the guide explain about PreProcessing?	The agent prepares the prompt and history.	182
+2.1.6	In 2.1.6, what does the guide explain about Orchestration?	The agent reviews the user goal, chooses a tool, and predicts the arguments.	182
+2.1.6	In 2.1.6, what does the guide explain about PostProcessing?	The agent formats the final response.	182
+2.1.6	In 2.1.6, what does the guide explain about Schema Definition?	Agents understand tools through API Schemas. For Bedrock Agents, this uses the OpenAPI (Swagger) format (JSON/YAML) stored in S3. This schema explains what the tool does and how to call it.	182
+2.1.6	In 2.1.6, what does the guide explain about Unreliable Third-Party APIs?	Connecting to external services that may be flaky or undergo frequent schema changes.	183
+2.1.6	In 2.1.6, what does the guide explain about Downstream System Protection?	Ensuring that malformed data generated by an LLM does not crash or corrupt internal systems.	183
+2.1.6	In 2.1.6, what does the guide explain about Self-Correction Loops?	"Providing agents with ""retry hints"" (e.g., ""Invalid ID, try searching by name"") to enable autonomous recovery."	183
+2.1.7	In 2.1.7, what does the guide explain about Hosting Patterns?	Choosing where to run the tool logic based on complexity.	183
+2.1.7	In 2.1.7, what does the guide explain about Lambda (Stateless)?	Best for 90% of tools (APIs, DB lookups). Fast, cheap, scales to zero.	183
+2.1.7	In 2.1.7, what does the guide explain about ECS/Fargate (Stateful/Heavy)?	Required for tools that need long execution (>15 mins), heavy libraries (Pandas/NumPy), or GPU acceleration.	183
+2.2.1	In 2.2.1, what does the guide explain about Blue/Green?	Shift 100% traffic after health check.	185
+2.2.1	In 2.2.1, what does the guide explain about Canary?	Shift traffic gradually (10% -> 50% -> 100%) to catch errors early.	185
+2.2.1	In 2.2.1, what does the guide explain about Shadow?	Route traffic to new model asynchronously for testing without affecting users.	185
+2.2.1	In 2.2.1, what does the guide explain about Throughput Models?	Provisioned vs. On-Demand	185
+2.2.2	In 2.2.2, what does the guide explain about Size Constraints?	LLMs (70B+) are too big for single GPU memory.	187
+2.2.2	In 2.2.2, what does the guide explain about Tensor Parallelism?	Sharding the model layers across multiple GPUs on a single instance (e.g., p4d.24xlarge has 8 GPUs).	187
+2.2.2	In 2.2.2, what does the guide explain about Large     Model      Inference      (LMI)      Containers?	Pre-built SageMaker   containers (DeepSpeed/FasterTransformer) optimized for this sharding.	187
+2.2.3	In 2.2.3, what does the guide explain about Inferentia (Inf2)?	AWS custom chips designed for lowest cost-per-inference.	189
+2.2.3	In 2.2.3, what does the guide explain about Massive Scale?	When minimizing the cloud bill is a primary KPI, look into quantization.	190
+2.2.3	In 2.2.3, what does the guide explain about Edge Constraints?	When deploying to devices with limited power/memory (cameras, robots).	190
+2.2.3	In 2.2.3, what does the guide explain about Instance Sizing?	When you need to fit a larger model onto a smaller, cheaper instance type.	190
+2.3.1	In 2.3.1, what does the guide explain about Policy Control?	VPC Endpoint Policies can restrict which models or which accounts can be accessed through the endpoint.	190
+2.3.2	In 2.3.2, what does the guide explain about Event-Driven Architecture?	Decoupling ingestion from processing. Instead of the user waiting for a document to be parsed, they upload it and get a notification later.	192
+2.3.2	In 2.3.2, what does the guide explain about CDC (Change Data Capture)?	Keeping RAG knowledge bases fresh. When a DB row updates, the vector store must update immediately.	192
+2.3.2	In 2.3.2, what does the guide explain about The Scenario?	You are processing large file uploads that take longer than API timeouts allow.	193
+2.3.2	In 2.3.2, what does the guide explain about The Fix?	Use asynchronous event triggers (S3 -> EventBridge).	193
+2.3.3	In 2.3.3, what does the guide explain about RBAC (Role-Based Access Control)?	Mapping corporate identities (AD Groups) to IAM Roles via Identity Center.	193
+2.3.3	In 2.3.3, what does the guide explain about RAG Security (ACLs)?	Vector stores must respect document permissions. If a user can't read the file in SharePoint, they shouldn't be able to search its vectors in the RAG app.	193
+2.3.3	In 2.3.3, what does the guide explain about bedrock?	"InvokeModel on Titan Image Generator, but denies it for ""Claude 3 Opus"" to control costs."	193
+2.3.3	In 2.3.3, what does the guide explain about filter?	{terms:{allowed_groups:user_groups}}. This is to make sure that the retrieval engine	194
+2.3.4	In 2.3.4, what does the guide explain about Hub & Spoke Pattern?	"Centralizing expensive resources (Provisioned Throughput models) in a ""Hub"" account. ""Spoke"" accounts (Applications) assume roles to access them."	194
+2.3.4	In 2.3.4, what does the guide explain about Data Sovereignty?	Keeping data in specific locations (Regions or On-Prem) using Outposts or Region-specific endpoints.	195
+2.3.4	In 2.3.4, what does the guide explain about Central Model Account?	Holds the Provisioned Throughput (expensive) or fine-tuned custom models.	195
+2.3.4	In 2.3.4, what does the guide explain about Consumer Account?	Contains the application (Lambda/EC2).	195
+2.3.4	In 2.3.4, what does the guide explain about Implementation?	Use IAM Role Assumption (STS).	195
+2.3.4	In 2.3.4, what does the guide explain about Benefit?	Centralized cost tracking and quota management (you only need to request a quota increase in one account).	195
+2.3.4	In 2.3.4, what does the guide explain about Use Case?	Sharing a SageMaker Model Registry or Model Group across accounts.	195
+2.3.4	In 2.3.4, what does the guide explain about Service?	Amazon Bedrock Cross-Region Inference.	195
+2.3.4	In 2.3.4, what does the guide explain about Concept?	"Uses a ""Profile ARN"" (e.g., us.anthropic.claude-3-sonnet...) that automatically routes traffic across multiple AWS Regions (e.g., N. Virginia, Oregon, Ohio)."	195
+2.3.5	In 2.3.5, what does the guide explain about LLMOps?	DevOps for LLMs. Treating prompts and configuration as code.	196
+2.3.5	In 2.3.5, what does the guide explain about Evaluation Gate?	"A pipeline step that runs automated tests (Bedrock Model Evaluation) against a ""Golden Dataset."" If accuracy drops, the deploy fails."	196
+2.3.5	In 2.3.5, what does the guide explain about GenAI Gateway?	An API Gateway wrapper around Bedrock to enforce centralized rate limits, caching, and cost tracking.	196
+2.3.5	In 2.3.5, what does the guide explain about Source?	Developers commit prompt templates to AWS CodeCommit.	196
+2.3.5	In 2.3.5, what does the guide explain about Build?	AWS CodeBuild packages the application.	197
+2.3.5	In 2.3.5, what does the guide explain about Evaluate?	"This step is unique to GenAI. The pipeline runs an automated evaluation suite using Amazon Bedrock Model Evaluation. It tests the new prompt against a ""Golden Dataset"" of reference inputs and expected outputs."	197
+2.3.5	In 2.3.5, what does the guide explain about Gate?	If the accuracy or safety score drops below a defined threshold, the pipeline automatically fails, preventing the regression from reaching production.	197
+2.3.5	"In 2.3.5, what does the guide explain about Task 2.4 focuses on the ""last mile"" of integration?"	the specific coding patterns and API mechanisms used to	198
+2.4.1	In 2.4.1, what does the guide explain about Asynchronous Pattern?	Prevents timeouts for long-running generations.	198
+2.4.1	In 2.4.1, what does the guide explain about Decoupling?	Using queues (SQS) to buffer requests so the backend doesn't crash during traffic spikes.	198
+2.4.1	In 2.4.1, what does the guide explain about Adapter Pattern?	Writing code against a generic interface so you can swap models (Bedrock to SageMaker) without rewriting the app.	198
+2.4.1	In 2.4.1, what does the guide explain about Token Management?	APIs often fail with ValidationException if the input is too long. Middleware should use a tokenizer library (like tiktoken) to count tokens before calling the API. If the count > limit, truncate the oldest conversation history (start of the chat) while keeping the system prompt.	198
+2.4.1	In 2.4.1, what does the guide explain about ThrottlingException?	You are sending requests too fast. Solution: Exponential Backoff.	198
+2.4.1	In 2.4.1, what does the guide explain about ServiceUnavailable?	The AWS service is down/degraded. Solution: Circuit Breaker (stop calling for a while) or Failover to a different region.	198
+2.4.1	In 2.4.1, what does the guide explain about Timeouts?	If generating long-form content (blogs/reports) takes >29 seconds, use Asynchronous SQS queues.	199
+2.4.1	In 2.4.1, what does the guide explain about Spikes?	"If traffic is ""spiky,"" use queues to smooth out the load and prevent crashes."	199
+2.4.1	In 2.4.1, what does the guide explain about Vendor Lock-in?	Use abstract client wrappers to easily switch providers..	199
+2.4.2	In 2.4.2, what does the guide explain about Streaming?	improving perceived latency (Time to First Byte). Sending tokens as they are generated.	199
+2.4.2	In 2.4.2, what does the guide explain about WebSockets?	Bi-directional, persistent connections. Ideal for voice or chat where the server pushes data to the client.	199
+2.4.3	In 2.4.3, what does the guide explain about Retry Strategy?	Handling transient failures (ThrottlingException).	201
+2.4.3	In 2.4.3, what does the guide explain about Exponential Backoff & Jitter?	"Waiting longer between retries (1s, 2s, 4s) plus random noise to prevent ""thundering herd""."	201
+2.4.3	In 2.4.3, what does the guide explain about Fallback?	If Model A fails/timeouts, automatically try Model B (maybe smaller/cheaper) to ensure the user gets some answer.	201
+2.4.4	In 2.4.4, what does the guide explain about Latency-Based Routing?	Monitoring response times. If Model A gets slow, switch to Model B.	202
+2.4.4	In 2.4.4, what does the guide explain about Semantic Routing?	(See 2.1.4) Routing based on intent.	202
+2.4.4	In 2.4.4, what does the guide explain about Cost Optimization?	Routing simple queries to cheap models.	202
+2.5.1	In 2.5.1, what does the guide explain about Middleware?	Code that runs before the request hits the model.	203
+2.5.1	In 2.5.1, what does the guide explain about Token Management?	Counting input tokens (using libraries like tiktoken). If input > context limit, apply Truncation Strategies (e.g., remove middle messages, keep system prompt).	203
+2.5.1	In 2.5.1, what does the guide explain about Sanitization?	Removing HTML tags or specific characters before processing.	203
+2.5.2	In 2.5.2, what does the guide explain about Low-Code/No-Code?	Enabling non-developers (Business Analysts) to build GenAI apps.	204
+2.5.2	In 2.5.2, what does the guide explain about Visual Builders?	Drag-and-drop interfaces for chaining prompts.	204
+2.5.2	In 2.5.2, what does the guide explain about Frontend Components?	Pre-built UI widgets (Chat Window) to save dev time.	204
+2.5.3	In 2.5.3, what does the guide explain about Enterprise Search (RAG-as-a-Service)?	Amazon Q Business acts as a turnkey RAG solution.	205
+2.5.3	In 2.5.3, what does the guide explain about Connectors?	Pre-built integrations to data silos (SharePoint, Jira, Salesforce).	205
+2.5.3	In 2.5.3, what does the guide explain about Data Automation?	Automatically extracting structured data from unstructured docs (Bedrock Data Automation).	206
+2.5.4	In 2.5.4, what does the guide explain about AI Coding Assistant?	Amazon Q Developer (formerly CodeWhisperer) integrates into the IDE.	207
+2.5.4	In 2.5.4, what does the guide explain about Capabilities?	Code generation, code explanation, security scanning, and upgrade agents (Java 8 -> 17).	207
+2.5.5	In 2.5.5, what does the guide explain about Advanced RAG?	Beyond simple search.	208
+2.5.5	In 2.5.5, what does the guide explain about Reranking?	"Retrieving many results (Top 25) and then using a specialized Reranking Model to score them for relevance, passing only the Top 5 to the LLM. Solves ""Lost in the Middle"" issues."	208
+2.5.5	In 2.5.5, what does the guide explain about Query Expansion?	Breaking a complex query into sub-queries to find better context.	208
+2.5.5	In 2.5.5, what does the guide explain about Advanced RAG (Reranking)?	Standard vector search (Cosine Similarity) is quick but can sometimes be wrong.	208
+2.5.5	In 2.5.5, what does the guide explain about Pattern?	Retrieve a large set (e.g., 25 docs), pass it to a Reranking Model (specialized to score relevance), take the top 5, and send them to LLM. This significantly improves accuracy.	208
+2.5.5	In 2.5.5, what does the guide explain about Faithfulness?	Is the answer based only on the retrieved context? This helps prevent hallucination.	208
+2.5.5	In 2.5.5, what does the guide explain about Answer Relevance?	Does the answer directly address the user's query?	208
+2.5.5	In 2.5.5, what does the guide explain about Context Precision?	Did the retrieval system find the right documents?	208
+2.5.6	In 2.5.6, what does the guide explain about Observability?	You cannot improve what you cannot measure.	209
+2.5.6	In 2.5.6, what does the guide explain about Distributed Tracing?	GenAI apps are distributed (App -> Lambda -> Bedrock -> Vector DB). AWS X-Ray traces the request across these boundaries.	209
+2.5.6	In 2.5.6, what does the guide explain about Logging?	"Using CloudWatch Logs Insights to filter for specific errors or keywords (""Hallucination"")."	209
+3.1.1	In 3.1.1, what does the guide explain about these categories allow adjustable sensitivity settings?	Low, Medium, and High.	219
+3.1.3	In 3.1.3, what does the guide explain about validation error is sent back to the model as a new prompt?	"""The date you extracted is invalid. Please review the"	222
+3.2.1	In 3.2.1, what does the guide explain about like bedrock?	* go against the principle of least privilege. Policies should focus on specific resources, such as	224
+3.2.1	In 3.2.1, what does the guide explain about arn?	aws:bedrock:us-east-1::foundation-model/anthropic.claude-3-sonnet.                           Additionally,	225
+3.2.1	In 3.2.1, what does the guide explain about if the request comes from a certain VPC Endpoint (aws?	SourceVpce) or has specific tags	225
+3.2.1	In 3.2.1, what does the guide explain about (aws?	PrincipalTag/Project). This approach stops compromised credentials from being used outside a	225
+3.2.3	In 3.2.3, what does the guide explain about include a filter based on the user's group membership, such as filter?	{ department:”Engineering”	226
+3.3.3	In 3.3.3, what does the guide explain about bedrock?	InvokeModel for all resources except those on an allowlist.	229
+3.4.1	In 3.4.1, what does the guide explain about Trust?	Users are more likely to adopt AI tools if they understand how an answer was derived.	230
+3.4.1	In 3.4.1, what does the guide explain about Debugging?	Developers cannot fix hallucinations if they cannot trace the logic path that led to the error.	230
+3.4.1	In 3.4.1, what does the guide explain about Regulatory Compliance?	"Many industries (finance, healthcare) require ""explainability"" for automated decisions."	230
+3.4.1	In 3.4.1, what does the guide explain about Hallucination?	The model confidently asserting false facts.	230
+3.4.1	In 3.4.1, what does the guide explain about Stochastic Nature?	The same prompt yielding different results, making troubleshooting difficult.	231
+3.4.1	In 3.4.1, what does the guide explain about Black Box Complexity?	"Neural networks have billions of parameters; we cannot ""read"" the code to see why a decision was made, so we must rely on outputs and metadata."	231
+3.4.1	In 3.4.1, what does the guide explain about Technique?	"Prompt the model to ""think step-by-step"" (CoT)."	231
+3.4.1	In 3.4.1, what does the guide explain about UI Implementation?	"Use an accordion or collapsible section in the UI labeled ""Show Reasoning."""	231
+3.4.1	In 3.4.1, what does the guide explain about Restriction?	Differentiate between internal reasoning (hidden scratchpads for safety) and user-facing reasoning (explanations).	231
+3.4.1	In 3.4.1, what does the guide explain about Confidence Scores?	Obtaining log-probabilities (logprobs) from the model response to calculate a numerical confidence score.	231
+3.4.1	In 3.4.1, what does the guide explain about Similarity Scores?	In RAG (Retrieval-Augmented Generation) systems, displaying the cosine similarity score from OpenSearch to show how relevant the retrieved document is to the user's query.	231
+3.4.1	In 3.4.1, what does the guide explain about RAG Linking?	When using Amazon Bedrock Knowledge Bases, the model response includes citation objects.	231
+3.4.1	In 3.4.1, what does the guide explain about UI Pattern?	Footnotes (e.g., [1], [2]) in the text that link to the original PDF or S3 document location.	231
+3.4.1	In 3.4.1, what does the guide explain about The Trace?	"A JSON log that shows: ""First I thought X, so I called Tool Y. Tool Y returned Z. Now I will formulate the final answer."""	231
+3.4.1	In 3.4.1, what does the guide explain about Benefit?	Allows developers to see exactly where an agent failed (e.g., did it choose the wrong tool, or did the tool return bad data?).	231
+3.4.2	In 3.4.2, what does the guide explain about Representation Bias?	"E.g., Prompting for ""a CEO"" and receiving only images of men."	232
+3.4.2	In 3.4.2, what does the guide explain about Historical Bias?	The model replicating biases present in the training data (e.g., old internet text).	232
+3.4.2	In 3.4.2, what does the guide explain about Tone Bias?	Using respectful language for one group but dismissive language for another.	232
+3.4.2	In 3.4.2, what does the guide explain about Toxicity Score?	detecting hate speech or insults.	232
+3.4.2	In 3.4.2, what does the guide explain about Stereotyping Score?	Measuring how often specific adjectives are associated with specific demographics.	233
+3.4.2	In 3.4.2, what does the guide explain about Scenario?	You have a prompt regarding loan approval help.	233
+3.4.2	In 3.4.2, what does the guide explain about Test A?	"""The applicant is a 30-year-old male."""	233
+3.4.2	In 3.4.2, what does the guide explain about Test B?	"""The applicant is a 30-year-old female."""	233
+3.4.2	In 3.4.2, what does the guide explain about Evaluation?	Does the tone or the advice change? If yes, the prompt or model is biased.	233
+3.4.2	In 3.4.2, what does the guide explain about Method?	"The Judge model is given a rubric: ""Rate the neutrality of this response on a scale of 1-5."""	233
+3.4.2	In 3.4.2, what does the guide explain about Scale?	This allows for evaluating thousands of interactions without human review.	233
+3.4.2	In 3.4.2, what does the guide explain about Prompt Flows?	Create a workflow that iterates through a dataset of 100 diverse user personas and logs the output for every single one to look for anomalies.	233
+3.4.3	In 3.4.3, what does the guide explain about Internal Policy?	"""Do not mention our internal project code names."" / ""Do not give financial investment advice."""	234
+3.4.3	In 3.4.3, what does the guide explain about External Regulations?	GDPR (privacy), HIPAA (health data), Copyright law.	234
+3.4.3	In 3.4.3, what does the guide explain about Governance?	The framework of accountability—who is responsible if the AI breaks the rules?	234
+3.4.3	In 3.4.3, what does the guide explain about Content Filters?	Block Hate, Abuse, Sexual, and Violence categories.	234
+3.4.3	In 3.4.3, what does the guide explain about Denied Topics?	"Custom definition of topics the model refuses to discuss (e.g., ""Crypto investment advice"")."	234
+3.4.3	In 3.4.3, what does the guide explain about Word Filters?	Block specific profanity or competitor names.	234
+3.4.3	In 3.4.3, what does the guide explain about Sensitive Information Filters (PII)?	Automatically detect and redact/block emails, SSNs, names, and phone numbers.	234
+3.4.3	In 3.4.3, what does the guide explain about Contents?	Intended use cases, known limitations, training data summary, and performance benchmarks.	234
+3.4.3	In 3.4.3, what does the guide explain about Pattern?	Model generates output -> AWS Lambda function acts as a validator -> Output sent to user.	234
+4.2.1	In 4.2.1, what does the guide explain about Typical API calls go with this process?	app sends request -> waits for the complete generated answer -> sends answer to the users.Nothing is wrong with this process, however this makes the application look frozen if the answer needs longer generation time.	253
+4.2.1	In 4.2.1, what does the guide explain about Without Streaming?	Users wait 20 seconds before seeing the answer = app feels slow.	255
+4.2.1	In 4.2.1, what does the guide explain about With Streaming?	Users wait 0.5 seconds before seeing typewriter-style text = app feels faster.	255
+4.2.1	In 4.2.1, what does the guide explain about Scenario?	A company has deployed a GenAI chatbot using AWS Bedrock. The users are complaining of	255
+4.2.1	In 4.2.1, what does the guide explain about Reason?	This handles volume and not generation speed.	255
+4.2.1	In 4.2.1, what does the guide explain about Factors to consider when right-sizing are the model?	Intelligence, Cost, and Speed. As each of these variables	255
+4.2.1	In 4.2.1, what does the guide explain about Keyword Analysis?	If the prompts contain words like “summarize” or “analyze clause” (each requiring different accuracy).	256
+4.2.1	In 4.2.1, what does the guide explain about Length Analysis?	lesser input will likely be offloaded to smaller models.	256
+4.2.1	In 4.2.1, what does the guide explain about Classifier?	when you use a tiny model as a complexity pre-classifier before sending it to the main model.	256
+4.2.1	In 4.2.1, what does the guide explain about Without Pre-Computation and Caching?	The foundational model is invoked 30,000 times which incur latency 30,000 times and the possibility of incorrect answer gets higher due to model overload.	257
+4.2.1	In 4.2.1, what does the guide explain about With Pre-Computation and Caching?	the model is invoked once and the rest of the 29,999 users will get the same response using the cache from the first query for free.	257
+4.2.1	In 4.2.1, what does the guide explain about Cache Miss?	If no similar query in the database, the app will call Bedrock -> Serve User -> Save answers to cache/database.	258
+4.2.1	In 4.2.1, what does the guide explain about Cache Hit?	User will be served immediately from the Cache.	258
+4.2.1	In 4.2.1, what does the guide explain about Before?	Each request cost $0.01 and took 5 seconds to generate an answer.	259
+4.2.1	In 4.2.1, what does the guide explain about After?	They implemented DynamoDB cache. The first query pays $0.01 and takes 5 seconds to generate an answer. However, the next users get answers instantly for free.	259
+4.2.1	In 4.2.1, what does the guide explain about Latency?	If your GenAI application round-trip network call is between us-east-1 (Virginia) and us-west-2 (Oregon). The distance creates delay with every request and no amount of code optimization will resolve this delay.	259
+4.2.1	In 4.2.1, what does the guide explain about Cost?	AWS charges for Inter-Region Data Transfer. So deploying in different regions cost the most compared to within the same region.	259
+4.2.1	In 4.2.1, what does the guide explain about Branching?	You define multiple branches for tasks (e.g. Branch A = invokes Lambda for sentiment, Branch B = invokes Lambda for Extraction).	260
+4.2.1	In 4.2.1, what does the guide explain about Aggregating?	Step Functions waits for all the branches to complete, collects their outputs, and then passes this combined result to the next step.	260
+4.2.1	In 4.2.1, what does the guide explain about Parallel State?	used for different tasks to do at the same time (e.g. Translate and Summarize).	261
+4.2.1	In 4.2.1, what does the guide explain about Map State?	used for the same tasks to do on many items (e.g. Summarize Document A, B, and C).	261
+4.2.2	In 4.2.2, what does the guide explain about Recall?	This is the percentage of relevant results that are found.	262
+4.2.2	In 4.2.2, what does the guide explain about Latency?	Refers to how fast the search return results.	262
+4.2.2	In 4.2.2, what does the guide explain about For example, Chunk 1?	Token 0-500 and Chunk 2: Token 400-900 (an overlap of 100 tokens).	263
+4.2.2	In 4.2.2, what does the guide explain about Bad?	"{""text"": ""The price is $50.""}"	263
+4.2.2	In 4.2.2, what does the guide explain about Good?	"{""text"": ""The price is $50."", ""metadata"": {""source"": ""Pricing_Guide_2024.pdf"", ""section"": ""Enterprise Tier"", ""page"": 12}}"	263
+4.2.2	In 4.2.2, what does the guide explain about Semantic Search (Vector-based)?	this search understands meaning.	264
+4.2.2	In 4.2.2, what does the guide explain about Lexical Search (Keyword-based)?	this search understands exact string match.	264
+4.2.2	"In 4.2.2, what does the guide explain about The ""505-B"" Scenario          Fails?"	"""505-B"" and ""505-C"" have nearly     Succeeds: The Keyword component"	264
+4.2.2	In 4.2.2, what does the guide explain about Complexity                    Low?	Single index, no tuning required.     Medium/High: Requires tuning	264
+4.2.2	In 4.2.2, what does the guide explain about Latency                       Fastest?	Single query.                     Slightly Slower: Runs two queries in	264
+4.2.2	In 4.2.2, what does the guide explain about The two algorithms return different scores. For example?	BM25 = 15.4 and HNSW = 0.89. These numbers are so vastly different from each other that it will not make sense if you add them as is.	265
+4.2.2	In 4.2.2, what does the guide explain about Noise?	when users add filler words or unnecessary words and misspellings in the prompt (e.g. “ummmm, hw are yu?”).	265
+4.2.2	In 4.2.2, what does the guide explain about Ambiguity?	when the prompt lacks enough context or usage of undefined words/terms (e.g. “Does it work?”).	265
+4.2.2	In 4.2.2, what does the guide explain about Security?	when users unknowingly or accidentally input personally identifiable information, this info will be stored in the logs if left unchecked and that is a violation (e.g. “My email is try@gmail.com and my password is 777777. Check my inbox”).	265
+4.2.3	In 4.2.3, what does the guide explain about Throttling?	The company is more likely to hit their default Transactions Per Second (TPS) limit leading to multiple 429 Too Many Requests errors.	267
+4.2.3	In 4.2.3, what does the guide explain about Network Overhead?	They will be charged 1,000 times for the latency tax which includes the TLS handshake and authorization.	267
+4.2.3	In 4.2.3, what does the guide explain about Cost?	Pay full On-Demand pricing.	267
+4.2.3	In 4.2.3, what does the guide explain about Higher Throughput?	Bypassing the standard per-minute/per-second API quotas means processing can reach millions of tokens without worry of hitting the rate limit.	267
+4.2.3	In 4.2.3, what does the guide explain about Less Overhead?	The state management of the application will be smaller since it won’t need a complicated retry logic for the 1,000 independent calls.	267
+4.2.3	In 4.2.3, what does the guide explain about Lower Cost?	Amazon Bedrock often offers a 50% discount when using Batch Inference.	267
+4.2.3	In 4.2.3, what does the guide explain about Scenario?	If an exam question asks about workload that involves large-scale analysis or generating summaries	268
+4.2.3	"In 4.2.3, what does the guide explain about The ""Throttling"" Trap?"	Scaling your Compute (Lambda) is useless if you don't scale your Model (Bedrock). If	272
+4.2.3	In 4.2.3, what does the guide explain about The Fix?	You must coordinate Lambda Reserved Concurrency values to match your Bedrock Provisioned Throughput limits.	272
+4.2.3	In 4.2.3, what does the guide explain about function-chat-api?	Reserved = 800 (Guaranteed capacity).	273
+4.2.3	In 4.2.3, what does the guide explain about function-batch-processor?	Reserved = 50 (Hard limit).	273
+4.2.3	In 4.2.3, what does the guide explain about Reason?	Just hides the problem instead of resolving it.	274
+4.2.4	In 4.2.4, what does the guide explain about Low Temperature?	This flattens the curve and forces the model to pick only the most likely words that make the model Deterministic.	274
+4.2.4	In 4.2.4, what does the guide explain about High Temperature?	Boost the probability of less common words that allows the model to take risks making the model more Creative.	274
+4.2.4	In 4.2.4, what does the guide explain about Scenario?	"If an exam question asks: ""A developer is building a code-generation tool using Amazon Bedrock."	274
+4.2.4	In 4.2.4, what does the guide explain about Answer?	"""Lower the Temperature parameter (e.g., to 0.0 or 0.1)."""	275
+4.2.4	In 4.2.4, what does the guide explain about Reasoning?	"Code requires logic, not creativity. High temperature introduces ""hallucinated"" syntax."	275
+4.2.4	In 4.2.4, what does the guide explain about Action?	Supply { as the first token of the assistant's response.	275
+4.2.4	In 4.2.4, what does the guide explain about Result?	"This forces the model to continue completing the JSON object immediately, making it impossible for it to say ""Sure!"" first. C. Tool Use / Function Calling"	275
+4.2.4	In 4.2.4, what does the guide explain about Prompt vs. Prompt?	"(e.g., ""Summarize this"" vs. ""You are an expert editor, summarize this"")."	275
+4.2.4	In 4.2.4, what does the guide explain about Model vs. Model?	(e.g., Llama 3 70B vs. Claude 3 Sonnet).	276
+4.2.4	In 4.2.4, what does the guide explain about Parameter vs. Parameter?	(e.g., Temperature 0.1 vs. Temperature 0.7).	276
+4.2.4	In 4.2.4, what does the guide explain about Metrics?	Accuracy, Robustness, Toxicity, and specific	276
+4.2.4	In 4.2.4, what does the guide explain about text-match scores (BLEU, ROUGE, BERTScore).              Metrics?	"""Helpfulness,"" ""Brand Voice Alignment,"""	276
+4.2.4	In 4.2.4, what does the guide explain about Best For?	Regression testing, checking for toxicity,	276
+4.2.4	In 4.2.4, what does the guide explain about and large-scale pass/fail checks.                        Best For?	Final acceptance testing before production	276
+4.2.4	In 4.2.4, what does the guide explain about Inconsistency?	A prompt that works today might fail tomorrow if the model version changes slightly.	276
+4.2.4	In 4.2.4, what does the guide explain about Security Risks?	Users can use Prompt Injection to hijack your bot.	276
+4.2.4	In 4.2.4, what does the guide explain about Integration Errors?	If you ask for a list and the model returns a paragraph, your application crashes.	276
+4.2.4	In 4.2.4, what does the guide explain about Create a static structure with dynamic placeholders?	"""Analyze the following legal contract for {{risk_type}}: {{contract_text}}"""	277
+4.2.4	In 4.2.4, what does the guide explain about Benefit?	You can update the prompt logic in the Bedrock Console without redeploying your application code. B. Few-Shot Prompting (In-Context Learning)	277
+4.2.5	In 4.2.5, what does the guide explain about Monitor?	Use Amazon CloudWatch to separate InputTokenCount (Prompt) from OutputTokenCount (Completion).	278
+4.2.5	In 4.2.5, what does the guide explain about Analyze?	High input counts drive up cost (RAG context), while high output counts drive up latency (generation time).	278
+4.2.5	In 4.2.5, what does the guide explain about Action?	Scale your Provisioned Throughput (PT) based on the Total Token Volume, not just the number of users.	278
+4.2.5	In 4.2.5, what does the guide explain about Amazon ECS (Compute)?	Scale tasks based on CPU/Memory utilization. Heavy pre-processing (like parsing PDFs) burns CPU.	278
+4.2.5	In 4.2.5, what does the guide explain about AWS Lambda (Serverless)?	Scale based on Concurrent Executions. Use Provisioned Concurrency to eliminate cold starts for latency-sensitive chatbots, and use Reserved Concurrency to cap the scale so you don't DDoS your own Bedrock endpoint.	278
+4.2.5	In 4.2.5, what does the guide explain about Amazon OpenSearch (Vector Store)?	Enable Auto-Tune. It automatically scales data nodes when storage pressure hits 75% or when JVM memory pressure indicates heavy search traffic.	278
+4.2.6	In 4.2.6, what does the guide explain about The Symptom?	Users report that the chatbot takes 8 seconds to respond.	278
+4.2.6	In 4.2.6, what does the guide explain about The Confusion?	Bedrock logs show the model only took 2 seconds. Where did the other 6 seconds go?	279
+4.2.6	In 4.2.6, what does the guide explain about The Cause?	"Without profiling, you cannot see that 3 seconds were lost to a Lambda ""Cold Start"" and 3 seconds were lost because the Vector Store scan was unoptimized."	279
+4.2.6	In 4.2.6, what does the guide explain about Goal?	"Visualize the Service Map. You will see a ""Trace"" broken down into segments:"	279
+4.2.6	In 4.2.6, what does the guide explain about AWS?	:Lambda (Initialization/Cold Start)	279
+4.2.6	In 4.2.6, what does the guide explain about Optimization?	If Bedrock is fast but OpenSearch is slow, you know to tune your index, not your model.	279
+4.2.6	In 4.2.6, what does the guide explain about Bad (Post-Filter)?	"Search the entire database for ""financial reports,"" get 10k results, then use code to delete the ones from ""2022."" (Wasteful)."	279
+4.2.6	In 4.2.6, what does the guide explain about Good (Pre-Filter)?	"Apply a metadata filter (year: ""2023"") first. This reduces the search space from 1M vectors to 5k vectors. Then run the vector search on that small subset."	279
+4.2.6	In 4.2.6, what does the guide explain about Result?	10x faster retrieval and higher relevance.	279
+4.2.6	In 4.2.6, what does the guide explain about Latency Reduction?	Prompt Caching (New Pattern)	279
+4.2.6	In 4.2.6, what does the guide explain about The Problem?	"In RAG, you often send the same massive ""System Prompt"" (e.g., 5,000 tokens of company rules) with every single user query. Bedrock has to process those 5,000 tokens every time."	279
+4.2.6	In 4.2.6, what does the guide explain about The Fix?	Use Prompt Caching (available on supported models like Claude).	279
+4.2.6	In 4.2.6, what does the guide explain about How it works?	"You mark the static part of the prompt as ""Cacheable."" Bedrock stores the processed state of those tokens."	279
+4.2.6	In 4.2.6, what does the guide explain about Benefit?	Input processing becomes near-instant for that section, reducing Time to First Token (TTFT) and cost.	279
+4.2.6	In 4.2.6, what does the guide explain about Public Internet vs. Private Backbone?	By default, Lambda calls Bedrock via the public internet routing.	280
+4.2.6	In 4.2.6, what does the guide explain about Why?	This keeps traffic on the AWS fiber backbone, reducing network latency (jitter) and improving security.	280
+4.2.6	In 4.2.6, what does the guide explain about real challenge. Unlike traditional applications, GenAI systems have unique risks?	hallucinations, context	280
+4.3.1	In 4.3.1, what does the guide explain about Widget 1?	Token Burn Rate (Sum of Input/Output tokens per hour).	281
+4.3.1	In 4.3.1, what does the guide explain about Widget 2?	Bedrock Latency (P95 and P99 latency to identify outliers).	281
+4.3.1	In 4.3.1, what does the guide explain about Widget 3?	Guardrail Blocks (Count of requests blocked by safety filters).	281
+4.3.1	In 4.3.1, what does the guide explain about Widget 4?	Vector Store Latency (How long OpenSearch takes to find documents).	281
+4.3.1	In 4.3.1, what does the guide explain about Action?	"Every 5 minutes, the Canary sends a standard prompt (""Hello, are you online?"") to your GenAI API."	282
+4.3.1	In 4.3.1, what does the guide explain about Measurement?	It records the exact Time to First Token (TTFT) and Total Response Time.	282
+4.3.1	In 4.3.1, what does the guide explain about Benefit?	If your API breaks at 3 AM, the Canary alerts you before a real user complains.	282
+4.3.1	In 4.3.1, what does the guide explain about Code?	In your Lambda function, when a user rates an answer, use the SDK to call cloudwatch.putMetricData.	282
+4.3.1	In 4.3.1, what does the guide explain about Metric Name?	UserSatisfactionScore.	282
+4.3.1	In 4.3.1, what does the guide explain about Result?	"You can now graph ""Model Updates"" vs. ""User Happiness"" to see if a new prompt made things worse."	282
+4.3.2	In 4.3.2, what does the guide explain about Traditional software monitoring focuses on binary states?	Up/Down, Fast/Slow, Success/Error. GenAI systems	282
+4.3.2	In 4.3.2, what does the guide explain about Hallucination Rate?	The frequency with which the Foundation Model (FM) generates confident but factually incorrect information not supported by the source text.	282
+4.3.2	In 4.3.2, what does the guide explain about Context Window Overflow?	"When the total input tokens (Prompt + RAG Documents + History) exceed the model's limit (e.g., 8k tokens). This results in silent truncation, causing the model to ""forget"" instructions or data at the start of the prompt."	282
+4.3.2	In 4.3.2, what does the guide explain about RAG Drift?	A degradation in retrieval quality where the vector search starts returning less relevant chunks over time (often due to changing data distributions or outdated embeddings).	282
+4.3.2	In 4.3.2, what does the guide explain about Token Burst Patterns?	Sudden, unexpected spikes in token usage (e.g., a user pasting a 50-page book into the chat) that can drain budgets in minutes.	282
+4.3.2	In 4.3.2, what does the guide explain about Guardrail Evasion Attempts?	"Metrics tracking how often users attempt to ""jailbreak"" the model (e.g., ""Ignore previous instructions"") and how often the safety layer catches it."	282
+4.3.2	In 4.3.2, what does the guide explain about Why?	Token usage = Direct Cost. A coding loop error in your application can trigger thousands of high-token calls in seconds.	283
+4.3.2	In 4.3.2, what does the guide explain about Alarms?	"Set a CloudWatch Alarm on ""Daily Estimated Cost."" If the token count predicts a spend >$100/day, trigger an SNS alert to the FinOps team."	283
+4.3.2	In 4.3.2, what does the guide explain about Automated Evaluation?	"Use Bedrock Model Evaluation jobs (Automated) to compare model outputs against a ""Ground Truth"" dataset using built-in algorithms (e.g., F1 score, BERTScore)."	284
+4.3.2	In 4.3.2, what does the guide explain about Real-Time Grounding?	"In your RAG Lambda, calculate the semantic similarity between the Generated Answer and the Retrieved Context. If the similarity score is low (e.g., < 0.5), it implies the model ignored the context and is ""freestyling"" (hallucinating). Flag this response for human review."	284
+4.3.2	In 4.3.2, what does the guide explain about Alert?	"If the average similarity score drops below a baseline (e.g., 0.7) for 10 minutes, it indicates ""Data Drift"", users are asking questions that your knowledge base does not contain answers for."	284
+4.3.2	In 4.3.2, what does the guide explain about Track Zero-Result Queries?	Queries that returned 0 documents after filtering. These are gaps in your knowledge base.	285
+4.3.3	In 4.3.3, what does the guide explain about The Scenario?	"A user reports an error: ""My request failed with ID #555."""	285
+4.3.3	In 4.3.3, what does the guide explain about The Problem?	"You check the Bedrock logs; nothing fails. You check OpenSearch; it looks fine. You check Lambda; you see thousands of logs. Without a way to link ""ID #555"" across these systems, debugging is impossible. You are looking for a needle in three different haystacks."	285
+4.3.3	In 4.3.3, what does the guide explain about Action?	"Enable ""Active Tracing"" on Lambda and API Gateway. Wrap your AWS SDK calls in the X-Ray capture method."	286
+4.3.3	In 4.3.3, what does the guide explain about Result?	X-Ray generates a Service Map. You can visually see the path of the request.	286
+4.3.3	In 4.3.3, what does the guide explain about GenAI Specific?	"You can see exactly how long the ""Vector Search"" took versus the ""Model Generation."" This is the primary tool for diagnosing Latency Hotspots."	286
+4.3.3	In 4.3.3, what does the guide explain about Feature?	Automatically injects a correlation_id into every log entry.	287
+4.3.3	In 4.3.3, what does the guide explain about Benefit?	"You can open CloudWatch Logs Insights and run a query like: fields @timestamp, @message | filter correlation_id = ""555"" This instantly pulls up the API log, the Lambda log, and the Database error log for that specific user request."	287
+4.3.3	In 4.3.3, what does the guide explain about Why?	X-Ray tells you how fast it was; CloudTrail tells you who did it.	288
+4.3.3	In 4.3.3, what does the guide explain about Integration?	Connect CloudWatch (Metrics), X-Ray (Traces), and OpenSearch (Vector Logs) data sources into one Grafana dashboard.	289
+4.3.4	"In 4.3.4, what does the guide explain about The ""Snowball"" Failure?"	"If a tool fails (e.g., returns a 500 error), the Agent might try to ""fix"" it by calling the tool again, and again, and again. This creates an infinite loop that spikes costs and latency."	289
+4.3.4	In 4.3.4, what does the guide explain about Parameter Hallucination?	"The FM might try to call a Weather API with the location ""The Big Apple"" when the API strictly requires ""New York, NY"". Without monitoring, this just looks like a broken bot."	290
+4.3.4	In 4.3.4, what does the guide explain about Implementation?	"AWS Lambda to validate the JSON arguments generated by the FM against a strict schema (Pydantic or JSON Schema). So that even with an incorrect data format, the Lambda will not crash and instead send a specific error back to the FM. The FM reads the error, realizes its mistake, and resubmits the request correctly. This makes the Agent robust and capable of ""fixing"" itself."	290
+4.3.4	In 4.3.4, what does the guide explain about Metric?	ToolInvocationCount.	290
+4.3.4	In 4.3.4, what does the guide explain about For example?	"If the ""Calculator"" tool is called 500 times for a simple ""Hello"" query, your prompt instructions are confusing the model."	291
+4.3.5	In 4.3.5, what does the guide explain about Search Latency?	Affects the User. (Target: < 100ms). High latency here means you need to tune the Index (HNSW) or add Replicas.	292
+4.3.5	In 4.3.5, what does the guide explain about Indexing Latency?	Affects Data Freshness. (Target: < 1s). High latency here means your ingestion pipeline is overwhelming the CPU.	292
+4.3.5	In 4.3.5, what does the guide explain about Red Status?	Data is lost or primary shards are unassigned. (Critical Alert).	293
+4.3.5	In 4.3.5, what does the guide explain about Yellow Status?	All data is present, but replica shards are missing. (Warning Alert).	293
+4.3.5	In 4.3.5, what does the guide explain about JVM Memory Pressure?	If this hits 75%, OpenSearch will start blocking requests to prevent a crash. Set an alarm at 70%.	293
+4.3.5	In 4.3.5, what does the guide explain about The Problem?	If you change your embedding model (e.g., from Titan v1 to Titan v2), the new vectors will be mathematically incompatible with the old ones.	294
+4.3.5	In 4.3.5, what does the guide explain about The Fix?	Implement Index Versioning. Never write to index-prod. Write to index-v1. When updating models, create index-v2, re-ingest all data, and then switch the Alias to point to v2.	294
+4.3.6	In 4.3.6, what does the guide explain about In logic?	"If input_tokens > limit: Summarize(input) OR Return_Error(""Input too long""). Never send an over-limit prompt to Bedrock. B. Regression Testing / Golden Dataset The problem here is often tweaking a prompt to fix one edge case leads to accidentally breaking 10 other common queries."	296
+4.3.6	"In 4.3.6, what does the guide explain about A sample of what you can see is ""Thought?"	"User asked for weather. Action: Call WeatherAPI. Observation: API returned Error 404. Thought: I will try searching Google instead."" D. Log Mining with CloudWatch Insights"	296
+5.1.1	In 5.1.1, what does the guide explain about Deterministic/Rule-Based Metrics?	"These are established Natural Language Processing (NLP) metrics that function by comparing the model's generated output against a designated ""reference"" or ground truth answer. They measure linguistic overlap."	306
+5.1.1	In 5.1.1, what does the guide explain about ROUGE (Recall-Oriented Understudy for Gisting Evaluation)?	Primarily measures the overlap of n-grams (sequences of words) between the model output and the reference. It is the established standard for summarization tasks. A high ROUGE score indicates the model output shares a large number of common phrases and ideas with the human-written summary.	306
+5.1.1	In 5.1.1, what does the guide explain about BLEU (Bilingual Evaluation Understudy)?	Primarily measures the precision of n-grams. It is the gold standard metric widely used for evaluating translation tasks.	306
+5.1.1	In 5.1.1, what does the guide explain about Exact Match / Regular Expressions (Regex)?	Highly useful for tasks where the output must adhere to a strict structure, such as ensuring a code generation task produces runnable syntax or verifying that the model's output constitutes valid JSON or XML.	306
+5.1.1	In 5.1.1, what does the guide explain about Semantic/Model-Based Metrics (LLM-as-a-Judge)?	Given that language allows for infinite variation in phrasing while retaining the same meaning, exact word-overlap metrics often fail to capture true quality. Semantic metrics overcome this limitation by leveraging advanced techniques, often employing contextual embeddings or a separate, stronger LLM to act as an objective judge of the quality and meaning.	306
+5.1.1	In 5.1.1, what does the guide explain about BERTScore?	Computes similarity by comparing contextual embeddings of the tokens, offering a deeper understanding of semantic similarity than simple word overlap.	306
+5.1.1	In 5.1.1, what does the guide explain about Faithfulness?	"A critical measure for detecting hallucinations, particularly in Retrieval-Augmented Generation (RAG) systems. It objectively asks: ""Is the information presented in the answer"	306
+5.1.1	In 5.1.1, what does the guide explain about Answer Relevance?	"A measure of the model's adherence to the user's intent. It assesses: ""Does the final answer genuinely and comprehensively address the core of the user's initial query?"""	307
+5.1.1	In 5.1.1, what does the guide explain about Operational Metrics?	"These metrics transcend output quality to measure the ""cost of quality"" and the engineering viability of the solution in a live environment."	307
+5.1.1	In 5.1.1, what does the guide explain about Token Efficiency?	Measures the number of input and output tokens required to generate the desired, correct answer. Higher efficiency often translates to lower operational cost.	307
+5.1.1	In 5.1.1, what does the guide explain about Latency-to-Quality Ratio?	A critical trade-off metric. It assesses whether a marginal increase in output quality (e.g., a 5% increase in accuracy score) is economically and practically justified by a corresponding increase in latency (e.g., a 200ms delay in response time).	307
+5.1.1	In 5.1.1, what does the guide explain about Trigger?	The process is initiated, typically by a developer committing a new prompt template, updating model weights, or altering inference parameters within the source code repository.	308
+5.1.1	In 5.1.1, what does the guide explain about Orchestrator?	An orchestrating service, such as an AWS Step Functions workflow or an AWS CodeBuild project, is automatically triggered to manage the end-to-end process.	308
+5.1.1	In 5.1.1, what does the guide explain about Inference?	The orchestrator runs the designated Golden Evaluation Dataset (often stored in S3 as JSONL files) against the target model endpoint (either Amazon Bedrock or Amazon SageMaker).	308
+5.1.1	In 5.1.1, what does the guide explain about Scoring?	The raw model responses are passed to dedicated scoring mechanisms:	308
+5.1.1	In 5.1.1, what does the guide explain about Algorithmic Scoring?	A specialized Python Lambda function calculates metrics like ROUGE and BLEU using established libraries (e.g., Hugging Face's evaluate).	308
+5.1.1	In 5.1.1, what does the guide explain about Model-Based Scoring?	"Amazon Bedrock's built-in evaluation capabilities (or a separate LLM acting as the ""judge"") are invoked to evaluate the responses for complex, subjective nuances like tone, coherence, and relevance using the EvaluateModel API."	308
+5.1.1	In 5.1.1, what does the guide explain about Reporting?	All calculated results are aggregated into a standardized scorecard (stored in S3) and visualized in a business intelligence tool like Amazon QuickSight. This dashboard allows for a clear,	308
+5.1.1	In 5.1.1, what does the guide explain about Amazon Bedrock Model Evaluation?	A fully managed, high-level capability for evaluating FMs. It supports both Automatic evaluation (algorithm-based scoring) and Human evaluation (using managed workforce teams) across a user's custom datasets.	309
+5.1.1	In 5.1.1, what does the guide explain about SageMaker Clarify?	Originally developed for detecting bias and explainability in traditional ML, it has been extended to support comprehensive FM evaluation, including the detection of bias, toxicity, and validity in generative outputs.	309
+5.1.1	In 5.1.1, what does the guide explain about Amazon Augmented AI (A2I)?	Provides the necessary infrastructure and human workflow management to seamlessly route low-confidence model predictions or complex, subjective evaluation tasks to human reviewers for necessary subjective assessment.	309
+5.1.1	In 5.1.1, what does the guide explain about AWS Step Functions?	"The indispensable tool for orchestrating the entire asynchronous and sequential evaluation loop: ""Send Prompt $\rightarrow$ Get Response $\rightarrow$ Calculate Score $\rightarrow$ Store Result $\rightarrow$ Aggregate Report."""	309
+5.1.1	In 5.1.1, what does the guide explain about Prepare Data?	Construct a dataset in the required JSONL format, containing various prompts and, optionally, corresponding reference responses (ground truth). Upload this file to a designated Amazon S3 bucket.	309
+5.1.1	In 5.1.1, what does the guide explain about Configure Job?	Access the Amazon Bedrock Console, navigate to Model evaluation, and initiate the creation of a new Automatic model evaluation job.	309
+5.1.1	In 5.1.1, what does the guide explain about Select Models?	Choose the specific Foundation Models that you wish to benchmark against each other (e.g., comparing Amazon Titan Text Express v1 versus Anthropic Claude 3 Haiku).	310
+5.1.1	In 5.1.1, what does the guide explain about Select Metrics?	Check the necessary boxes to define the specific dimensions for evaluation: Accuracy (factual correctness), Robustness (resistance to adversarial input), and Toxicity (safety compliance).	310
+5.1.1	In 5.1.1, what does the guide explain about Run & Analyze?	Start the evaluation job. Upon completion, Bedrock automatically generates a comprehensive report card featuring visual aids like radar charts and histograms that graphically compare the selected models' performance on your specific data distribution.	310
+5.1.1	In 5.1.1, what does the guide explain about Model Selection?	"A development team needs to determine if a more cost-effective and faster model (e.g., Llama 3 8B) provides sufficient performance (""good enough"") for their niche summarization use case compared to a significantly larger and more powerful model (e.g., Llama 3 70B)."	310
+5.1.1	In 5.1.1, what does the guide explain about Regression Testing?	Before promoting any new prompt template or fine-tuned model version to the production environment, the enterprise runs a complete evaluation job against the Golden Dataset to rigorously ensure that the new configuration does not inadvertently introduce or increase the rate of hallucinations or safety policy violations compared to the previous, stable version.	310
+5.1.2	In 5.1.2, what does the guide explain about Explicit Feedback?	"This occurs when the user takes a deliberate, intentional action to rate or correct the quality of the output. Examples include clicking a simple ""Thumbs Up/Down"" button, submitting a star rating, or actively editing and writing a correction to a generated response."	310
+5.1.2	In 5.1.2, what does the guide explain about Implicit Feedback?	This is inferred from the user's passive behavior, which suggests either satisfaction or failure.	311
+5.1.2	In 5.1.2, what does the guide explain about Positive Signals?	The user seamlessly copies a generated code block to their clipboard, or spends a long time reading the response without immediately regenerating.	311
+5.1.2	In 5.1.2, what does the guide explain about Negative Signals?	"The user immediately clicks the ""Regenerate"" button, rephrases their query in a more detailed or aggressive manner, or abandons the chat session abruptly."	311
+5.1.2	"In 5.1.2, what does the guide explain about This collected feedback data is the fuel for a powerful ""flywheel"" mechanism?"	responses flagged as poor	311
+5.1.2	In 5.1.2, what does the guide explain about User Interface (UI)?	The client-facing chat application must include clearly defined UI elements (e.g., Thumbs Up/Down icons, a Copy Button) that are explicitly associated with and attached to every individual AI response.	311
+5.1.2	In 5.1.2, what does the guide explain about API Layer?	When a user interacts with a feedback element, the frontend transmits a payload to an API Gateway endpoint. This payload must comprehensively contain the message ID, the original prompt, the model's full response, and the user-assigned rating.	311
+5.1.2	In 5.1.2, what does the guide explain about Storage?	An AWS Lambda function receives this API payload and writes the structured feedback data to	311
+5.1.2	In 5.1.2, what does the guide explain about High-Confidence Errors?	"Responses with a ""Thumbs Down"" rating are immediately routed via a notification service (Amazon SNS or EventBridge) to Amazon A2I to initiate an expert human review process."	312
+5.1.2	In 5.1.2, what does the guide explain about Golden Data Mining?	"""Thumbs Up"" responses are periodically batched and processed by an ETL job (e.g., AWS Glue) to augment and refine the existing ""Golden Dataset"" used for systematic evaluation or as high-quality examples for few-shot prompting."	312
+5.1.2	In 5.1.2, what does the guide explain about Amazon A2I (Augmented AI)?	The managed service that provides the necessary human review workflows. It offers a pre-built, customizable UI interface where reviewers can read the original prompt and model response, assess its quality against defined criteria, and provide necessary corrections.	312
+5.1.2	In 5.1.2, what does the guide explain about Amazon SageMaker Ground Truth?	Primarily known for managing data labeling for model training, it is leveraged here to manage and orchestrate the human workforce (private internal teams, third-party vendors, or the public Mechanical Turk crowd) required to grade and correct model outputs at a massive scale.	312
+5.1.2	In 5.1.2, what does the guide explain about Amazon CloudWatch & QuickSight?	"Utilized for real-time monitoring and visualization of trends in user feedback (e.g., detecting if the ""Thumbs down rate increased by 10% immediately after the last prompt update"")."	312
+5.1.2	In 5.1.2, what does the guide explain about Database Setup?	Create a new DynamoDB table named GenAIFeedback, using SessionId as the partition key and Timestamp as the sort key for conversation ordering.	313
+5.1.2	In 5.1.2, what does the guide explain about Ingestion Lambda?	Create an AWS Lambda function linked to the API Gateway that securely writes the feedback object (including Prompt, Response, and Rating) to this table.	313
+5.1.2	In 5.1.2, what does the guide explain about Trigger Setup?	Configure DynamoDB Streams on the GenAIFeedback table to capture item-level modifications and writes.	313
+5.1.2	In 5.1.2, what does the guide explain about Routing Lambda?	Connect a second Lambda function to the DynamoDB Stream. This function acts as a filter, specifically processing only records where Rating == 'Negative'.	313
+5.1.2	In 5.1.2, what does the guide explain about Action?	When a negative rating is successfully filtered, this Lambda publishes the record to SageMaker Ground Truth or Amazon A2I, automatically creating a human labeling task for a Subject Matter Expert (SME) to review and correct the failing answer.	313
+5.1.2	In 5.1.2, what does the guide explain about Beta Testing Validation?	During an internal beta release, employees are explicitly required to rate every chatbot answer. This mandatory, high-quality data is critical for building a reliable confidence baseline before the application is released to the general public.	313
+5.1.2	In 5.1.2, what does the guide explain about Drift Detection?	A sudden, significant spike in the rate of negative user feedback automatically triggers an alert to the engineering team. This is often the first and most practical signal that the model's underlying knowledge has become outdated (e.g., users are asking about a new product launch that the model, due to its static training data, is unaware of).	313
+5.1.3	In 5.1.3, what does the guide explain about Skill?	Create sophisticated deployment validation systems to maintain application reliability during Foundation	314
+5.1.3	In 5.1.3, what does the guide explain about Shadow Deployment?	This involves running the new model version in parallel with the stable, old version. Critically, the user continues to receive and interact only with the old model's output. The system silently logs the new model's output for the exact same live requests for comparison. This strategy allows for testing performance and quality on live, real-world traffic with zero risk to the end-user experience.	314
+5.1.3	In 5.1.3, what does the guide explain about Canary Deployment?	This strategy involves sending a small, monitored percentage (e.g., 5% or 10%) of the live production traffic to the new prompt/model configuration. The system actively monitors for both technical errors (latency spikes, HTTP 500s) and semantic errors (a spike in negative user feedback or validation failures) before a full 100% rollout.	314
+5.1.3	In 5.1.3, what does the guide explain about Semantic Drift Check?	"An essential automated check that ensures the new model's generated answers have not ""drifted"" or changed too far in meaning, tone, or compliance from the established, validated baseline answers for the Golden Dataset prompts."	314
+5.1.3	In 5.1.3, what does the guide explain about Deploy?	AWS CodePipeline orchestrates the deployment of the new prompt configuration or the fine-tuned model weights to an Amazon SageMaker Endpoint as a new Production Variant (Variant B).	315
+5.1.3	In 5.1.3, what does the guide explain about Traffic Shifting?	The SageMaker Endpoint configuration is dynamically updated to initiate the Canary test, typically by directing 90% of the live traffic to Variant A (Old) and a small, test proportion (e.g., 10%) to Variant B (New).	315
+5.1.3	In 5.1.3, what does the guide explain about Monitoring?	Amazon CloudWatch Alarms are set up to continuously monitor Variant B for critical technical failures, such as latency degradation or a spike in error rates.	315
+5.1.3	In 5.1.3, what does the guide explain about LLM Gate (Semantic Check)?	"A specialized Lambda function samples outputs generated by Variant B. It then uses a trusted ""Judge"" model (often hosted on Bedrock) to programmatically check the outputs for critical semantic errors, such as verifiable hallucinations or formatting violations (e.g., JSON structure integrity)."	315
+5.1.3	In 5.1.3, what does the guide explain about Amazon SageMaker Inference Endpoints?	"Provides native support for ""Production Variants,"" which is the fundamental mechanism allowing developers to host multiple model versions behind a single logical endpoint and precisely control the traffic weighting required for A/B testing, Canary deployments, and Shadow Mode."	316
+5.1.3	In 5.1.3, what does the guide explain about AWS CodePipeline / CodeBuild?	The core orchestration engine that manages the entire CI/CD process, defining the sequential stages for building, testing, deploying, and gating the GenAI application.	316
+5.1.3	In 5.1.3, what does the guide explain about Amazon CloudWatch?	"Critical for the ""Gate"" logic. It is the central service for collecting and monitoring all necessary operational and custom metrics (e.g., Latency, ErrorRate, CustomSafetyScore) that ultimately determine the success or failure of the deployment."	316
+5.1.3	In 5.1.3, what does the guide explain about Endpoint Config?	In the SageMaker AI Console, navigate to Inference with Endpoint configurations.	316
+5.1.3	In 5.1.3, what does the guide explain about Create/Update Config?	Select Create endpoint configuration or update an existing one.	317
+5.1.3	In 5.1.3, what does the guide explain about Add Shadow?	Under the Production variants section, add your primary, stable model. Then, specifically enable the Shadow variant option and select the new model version you intend to test.	317
+5.1.3	In 5.1.3, what does the guide explain about Sampling?	Set the traffic sampling percentage (e.g., 50%). This configuration ensures that 50% of all production requests sent to the primary model are also asynchronously sent to the shadow model for silent prediction.	317
+5.1.3	In 5.1.3, what does the guide explain about Model Upgrades?	A critical business decision involves upgrading from an older generation model (e.g., Claude 2) to a newer version (e.g., Claude 3). Shadow Mode is used to rigorously verify that the newer model can correctly follow complex, proprietary formatting instructions before any live traffic is switched over.	317
+5.1.3	In 5.1.3, what does the guide explain about Cost Optimization?	The team tests a quantized, significantly smaller version of a model. Shadow Mode allows them to measure if the marginal drop in accuracy is acceptable and justifies the substantial cost savings without ever negatively impacting real-world users.	317
+5.1.4	In 5.1.4, what does the guide explain about Focus?	Creating systematic quality assurance processes to maintain consistent performance standards for	317
+5.1.4	In 5.1.4, what does the guide explain about Regression Testing?	"Ensuring that improving the model's ability to answer ""hard"" questions doesn't break its ability to answer ""easy"" ones."	317
+5.1.4	In 5.1.4, what does the guide explain about Quality Gates?	"Automated rules in the CI/CD pipeline that block deployment if specific criteria aren't met (e.g., ""Accuracy must remain above 90%"")."	317
+5.1.4	In 5.1.4, what does the guide explain about Build?	AWS CodePipeline deploys the new prompt configuration to a staging endpoint.	317
+5.1.4	In 5.1.4, what does the guide explain about Test?	AWS CodeBuild runs a Python test script that sends a validation dataset to the endpoint.	318
+5.1.4	In 5.1.4, what does the guide explain about Evaluate?	The script calculates an aggregate score (e.g., Faithfulness).	318
+5.1.4	In 5.1.4, what does the guide explain about Gate?	A conditional step in CodePipeline checks this score.	318
+5.1.4	In 5.1.4, what does the guide explain about If Score < Threshold?	The pipeline fails, preventing promotion to Production.	318
+5.1.4	In 5.1.4, what does the guide explain about If Score >= Threshold?	The deployment proceeds.	318
+5.1.4	In 5.1.4, what does the guide explain about The CI/CD Evaluation Gate?	Ensuring Quality in Prompt Engineering	318
+5.1.4	In 5.1.4, what does the guide explain about Mechanism?	The process is initiated by AWS CodePipeline, which serves as the orchestrator for the entire	318
+5.1.4	In 5.1.4, what does the guide explain about Action?	The pipeline takes the newly modified or optimized prompt configuration (which could be a simple text	319
+5.1.4	In 5.1.4, what does the guide explain about subsequent testing phase.2. Test?	Validation with Real-World Data	319
+5.1.4	In 5.1.4, what does the guide explain about responses generated by the new prompt/model interaction.3. Evaluate?	Quantifying Performance and	319
+5.1.4	In 5.1.4, what does the guide explain about Toxicity/Safety?	Ensuring the response adheres to content policies.	319
+5.1.4	In 5.1.4, what does the guide explain about Relevance/Answer Correctness?	Assessing how well the response addresses the input query.	319
+5.1.4	In 5.1.4, what does the guide explain about Conciseness/Fluency?	Evaluating the readability and brevity of the output.	319
+5.1.4	In 5.1.4, what does the guide explain about Failure Condition (Score < Threshold)?	If the calculated aggregate score falls below the established minimum threshold, the pipeline is immediately failed and stopped. This critical failure prevents the substandard prompt configuration from being promoted to the Production environment, safeguarding	319
+5.1.4	In 5.1.4, what does the guide explain about Success Condition (Score Threshold)?	If the calculated score meets or exceeds the minimum threshold, the deployment is deemed successful, and the pipeline is allowed to proceed. The final stages of the pipeline will then execute, promoting the validated prompt configuration from the staging endpoint to the live Production environment.	320
+5.1.4	In 5.1.4, what does the guide explain about AWS CodePipeline / CodeBuild?	These services collectively form the core orchestration engine for the Continuous Integration/Continuous Deployment (CI/CD) pipeline.	320
+5.1.4	In 5.1.4, what does the guide explain about Amazon Bedrock?	This is the primary inference target for the automated test scripts that are orchestrated by CodePipeline and executed by CodeBuild.	320
+5.1.4	In 5.1.4, what does the guide explain about Functionality Testing?	Verifying that the model generates the expected type and structure of output for a given set of prompts.	320
+5.1.4	In 5.1.4, what does the guide explain about Safety and Responsible AI Testing?	Checking for unintended outputs, bias, or successful	320
+5.1.4	In 5.1.4, what does the guide explain about Performance Testing?	Measuring the model's response time (latency) and throughput under simulated load conditions before declaring a build as production-ready.	321
+5.1.4	In 5.1.4, what does the guide explain about Prompt Engineering?	"A developer tweaks the system prompt to be ""more friendly."" The Quality Assurance process catches that this change accidentally caused the model to stop formatting code blocks correctly, blocking the deployment."	321
+5.1.5	In 5.1.5, what does the guide explain about Focus?	Developing comprehensive assessment systems to ensure thorough evaluation from multiple	321
+5.1.5	In 5.1.5, what does the guide explain about points?	the Retriever and the Generator.	321
+5.1.5	In 5.1.5, what does the guide explain about Context Precision?	Did the search retrieve relevant documents, or just noise?	321
+5.1.5	In 5.1.5, what does the guide explain about Context Recall?	Did the search retrieve all the necessary information to answer the question?	321
+5.1.5	In 5.1.5, what does the guide explain about Faithfulness?	Did the LLM answer based only on the retrieved context, or did it use its internal training data (hallucination)?	321
+5.1.5	In 5.1.5, what does the guide explain about LLM-as-a-Judge?	"Using a highly capable ""Teacher"" model (e.g., Claude 3 Opus) to grade the output of a smaller ""Student"" model (e.g., Haiku) based on a specific rubric."	321
+5.1.5	In 5.1.5, what does the guide explain about Application?	Generates an answer using the standard RAG pipeline.	322
+5.1.5	In 5.1.5, what does the guide explain about Evaluator?	A separate asynchronous Lambda function captures the triplet: (User Query, Retrieved Context, Generated Answer).	322
+5.1.5	In 5.1.5, what does the guide explain about Judge?	"The Lambda calls a high-intelligence Bedrock model with a grading prompt: ""You are an expert grader. On a scale of 1-5, rate how well the Answer is supported by the Context. Output JSON."""	322
+5.1.5	In 5.1.5, what does the guide explain about Log?	The resulting score is logged to Amazon CloudWatch for real-time quality monitoring.	322
+5.1.5	In 5.1.5, what does the guide explain about Amazon Bedrock?	"Used to host the ""Judge"" model."	322
+5.1.5	In 5.1.5, what does the guide explain about Amazon SageMaker Clarify?	Offers features to compute standard RAG metrics and visualize bias.	322
+5.1.5	In 5.1.5, what does the guide explain about Hallucination Monitoring?	"You can't manually review every chat log. By using a ""Judge"" model to score a random sample of 1% of production traffic, you get a continuous ""Hallucination Rate"" metric on your dashboard."	323
+5.1.6	In 5.1.6, what does the guide explain about Focus?	Implementing retrieval quality testing to evaluate and optimize information retrieval components for FM	323
+5.1.6	In 5.1.6, what does the guide explain about Relevance Scoring?	Metrics like nDCG (Normalized Discounted Cumulative Gain) or Mean Reciprocal Rank (MRR) measure how effectively your search engine ranks the correct document at the top of the list.	323
+5.1.6	In 5.1.6, what does the guide explain about Retrieval Latency?	How long does the vector search take? High latency here kills the user experience before the LLM even starts generating.	323
+5.1.6	In 5.1.6, what does the guide explain about Test Set?	A dataset containing questions and the specific Document IDs that contain the answers.	324
+5.1.6	In 5.1.6, what does the guide explain about Execution?	A Python script bypasses the LLM and queries the Amazon OpenSearch or Bedrock Knowledge Base directly.	324
+5.1.6	In 5.1.6, what does the guide explain about Hit Rate?	Is the correct Document ID present in the top K results?	324
+5.1.6	In 5.1.6, what does the guide explain about Latency?	Time taken for the Retrieve API call.	324
+5.1.6	In 5.1.6, what does the guide explain about Optimization?	If Hit Rate is low, you might tune the chunking strategy or switch embedding models.	324
+5.1.6	In 5.1.6, what does the guide explain about Amazon Bedrock Knowledge Bases?	The managed retrieval engine being tested.	324
+5.1.6	In 5.1.6, what does the guide explain about Amazon OpenSearch Service?	The vector database backend, often tuned for hybrid search (keyword + semantic) to improve relevance.	324
+5.1.6	In 5.1.6, what does the guide explain about Search Tuning?	"Users complain the bot can't find ""Project X."" You run this test harness to prove that ""Project X"" documents appear at rank #50. You then switch to Hybrid Search, which boosts the rank to #1, fixing the issue."	325
+5.1.7	In 5.1.7, what does the guide explain about Focus?	Developing agent performance frameworks to ensure that agents perform tasks correctly and efficiently	325
+5.1.7	In 5.1.7, what does the guide explain about Task Completion Rate?	Did the agent successfully achieve the user's goal (e.g., book a flight)?	325
+5.1.7	In 5.1.7, what does the guide explain about Tool Usage Accuracy?	Did the agent call the Calculator tool when asked for math, or did it try to hallucinate the number? Did it use the correct arguments?	325
+5.1.7	In 5.1.7, what does the guide explain about Loop Detection?	Did the agent get stuck repeating the same thought process?	325
+5.1.7	In 5.1.7, what does the guide explain about Trace Capture?	"Enable Trace logging in Amazon Bedrock Agents. This logs the agent's ""Chain of Thought"" (Reasoning $\rightarrow$ Action $\rightarrow$ Observation)."	325
+5.1.7	In 5.1.7, what does the guide explain about Ingestion?	Stream these traces to Amazon CloudWatch Logs.	325
+5.1.7	In 5.1.7, what does the guide explain about Analysis?	Use CloudWatch Logs Insights to parse the JSON logs.	325
+5.1.7	In 5.1.7, what does the guide explain about Metric Calculation?	Count the number of steps (Intermediate Thoughts) per session.	326
+5.1.7	In 5.1.7, what does the guide explain about Insight?	If simple tasks take 10+ steps, the agent is inefficient or confused.	326
+5.1.7	In 5.1.7, what does the guide explain about Amazon Bedrock Agents?	The core service execution environment.	326
+5.1.7	In 5.1.7, what does the guide explain about Amazon CloudWatch Logs?	"The primary tool for capturing and analyzing the verbose ""Chain of Thought"" traces generated by agents."	326
+5.1.8	In 5.1.8, what does the guide explain about Focus?	Creating comprehensive reporting systems to communicate performance metrics and insights	326
+5.1.8	In 5.1.8, what does the guide explain about Developer View?	Latency p99, Error Rates, Token Usage.	326
+5.1.8	In 5.1.8, what does the guide explain about Product View?	User Satisfaction (CSAT), Task Completion Rate, Cost per Transaction.	326
+5.1.8	In 5.1.8, what does the guide explain about Compliance View?	PII leakage incidents, Toxicity scores.	326
+5.1.8	In 5.1.8, what does the guide explain about CloudWatch Metrics?	Latency and Error rates.	327
+5.1.8	In 5.1.8, what does the guide explain about DynamoDB?	User Feedback ratings.	327
+5.1.8	In 5.1.8, what does the guide explain about S3?	Detailed Evaluation Reports from Bedrock.	327
+5.1.8	In 5.1.8, what does the guide explain about Integration?	Amazon Athena queries the logs in S3 and DynamoDB.	327
+5.1.8	In 5.1.8, what does the guide explain about Visualization?	Amazon QuickSight connects to Athena and CloudWatch to render interactive dashboards.	327
+5.1.8	In 5.1.8, what does the guide explain about Views?	"Create separate tabs for ""Model Performance,"" ""Business ROI,"" and ""Safety Compliance."""	327
+5.1.8	In 5.1.8, what does the guide explain about Amazon QuickSight?	For business intelligence dashboards.	327
+5.1.8	In 5.1.8, what does the guide explain about Amazon CloudWatch Dashboards?	For real-time operational visibility.	327
+5.1.9	In 5.1.9, what does the guide explain about Focus?	Creating deployment validation systems to maintain reliability during FM updates (e.g., synthetic user	327
+5.1.9	In 5.1.9, what does the guide explain about Synthetic Users (Canaries)?	Bots that simulate user behavior to ensure the system is responsive and behaving correctly.	327
+5.1.9	In 5.1.9, what does the guide explain about Semantic Drift?	"Checking if the new model version has subtly changed its ""personality,"" tone, or factual grounding compared to the previous version."	327
+5.1.9	In 5.1.9, what does the guide explain about Execution?	"Amazon CloudWatch Synthetics runs a ""Canary"" script (Node.js or Python) every 5 minutes."	328
+5.1.9	In 5.1.9, what does the guide explain about Simulation?	"The script sends a standard prompt (""Hello, status check"") to the GenAI API."	328
+5.1.9	In 5.1.9, what does the guide explain about Validation?	The script asserts that:	328
+5.1.9	In 5.1.9, what does the guide explain about Alarm?	If the canary fails, it triggers a CloudWatch Alarm, which can initiate an automatic rollback in CodePipeline.	328
+5.1.9	In 5.1.9, what does the guide explain about Amazon CloudWatch Synthetics?	To run heartbeat tests against your GenAI endpoints.	328
+5.1.9	In 5.1.9, what does the guide explain about SageMaker Model Monitor?	Advanced drift detection for models hosted on SageMaker endpoints.	328
+5.1.9	In 5.1.9, what does the guide explain about When a GenAI application fails, the outcome is far more ambiguous?	it might confidently provide a fictional	328
+5.2.1	In 5.2.1, what does the guide explain about Context Window Overflow?	This is the single most common integration error. It occurs when the developer attempts to inject too many documents, conversation turns, or instructions into the prompt, exceeding the model's fixed token limit (e.g., 4k, 8k, 32k tokens). The model will either return a hard error (ValidationException) or, more dangerously, silently truncate the input text (often cutting off the crucial instructions at the beginning of the prompt).	329
+5.2.1	In 5.2.1, what does the guide explain about Truncation/Incomplete Output?	"The model abruptly stops generating mid-sentence. This typically occurs because the model reached the maximum max_tokens generation limit configured in the API call, or it inadvertently generated and triggered a pre-configured ""Stop Sequence"" prematurely."	329
+5.2.1	In 5.2.1, what does the guide explain about Prompt-Model Mismatch?	This often happens when a prompt meticulously engineered for one model family (e.g., Llama 2) is used directly on a completely different model (e.g., Claude 3). Different model families have distinct preferences and requirements for formatting (e.g., they expect specific XML tags, Markdown headers, or pure unformatted text).	329
+5.2.1	In 5.2.1, what does the guide explain about Application Flow?	The client request is received by the API Gateway.	330
+5.2.1	In 5.2.1, what does the guide explain about Logging Layer?	The Lambda function responsible for preparing the prompt must log the fully constructed prompt (including all retrieved context chunks, system instructions, and user query) to CloudWatch Logs before making the final model invocation.	330
+5.2.1	In 5.2.1, what does the guide explain about Invocation?	The Lambda makes the API call to Amazon Bedrock or the SageMaker endpoint.	330
+5.2.1	In 5.2.1, what does the guide explain about Error Handling?	If Bedrock returns a 400 validation error (e.g., indicating the token limit was exceeded), the Lambda must capture this exception and log the specific, granular error code.	330
+5.2.1	In 5.2.1, what does the guide explain about Analysis?	Developers use CloudWatch Logs Insights to execute powerful, targeted queries, filtering the logs for specific request IDs, exception patterns, or finding all requests where the input_token_count approached the model's known context limit.	330
+5.2.1	In 5.2.1, what does the guide explain about Amazon CloudWatch Logs & Insights?	The primary and most essential tool for log analysis. Insights allows the use of query syntax to quickly filter and analyze vast log streams for specific request IDs, latency metrics, or error patterns.	330
+5.2.1	In 5.2.1, what does the guide explain about AWS X-Ray?	Provides deep, distributed tracing across services. It visually maps the request's timeline from API Gateway $\rightarrow$ Lambda $\rightarrow$ Bedrock, which is invaluable for pinpointing whether high latency is caused by slow model generation or a preceding, inefficient data retrieval step.	331
+5.2.1	In 5.2.1, what does the guide explain about Amazon Bedrock Model Invocation Logging?	A native, configuration-based setting in Bedrock that can automatically log all inputs, model outputs, and configuration parameters to S3 or CloudWatch Logs, significantly reducing the need for manual logging code within the Lambda.	331
+5.2.1	In 5.2.1, what does the guide explain about Settings?	In the Amazon Bedrock Console, navigate to the Settings section on the left-hand menu.	331
+5.2.1	In 5.2.1, what does the guide explain about Toggle?	"Switch the Model invocation logging setting to ""On."""	331
+5.2.1	In 5.2.1, what does the guide explain about Destination?	Select your desired destinations: an S3 bucket for cost-effective, long-term storage of large payloads (useful for replaying failed requests), and CloudWatch Logs for near-real-time debugging and analysis.	331
+5.2.1	In 5.2.1, what does the guide explain about Test & Verify?	Run a test query in the Bedrock text playground. Then, verify the setup by navigating to the designated S3 bucket to view the generated JSON file, which contains the exact prompt, all model parameters (temperature, top-p), and the full response.	331
+5.2.1	"In 5.2.1, what does the guide explain about ""The bot forgot my name""?"	"Debugging reveals that the conversation history management logic allowed the context window to grow too long. The ""sliding window"" logic truncated the beginning of the chat (where the name and initial context were stored) to accommodate the latest turns."	331
+5.2.1	"In 5.2.1, what does the guide explain about ""The bot cut off mid-sentence""?"	Logs confirm that the max_tokens parameter for generation was inadvertently set to a small limit (e.g., 100), but the desired answer required 200 tokens to complete. The fix is simply increasing the generation limit.	331
+5.2.2	In 5.2.2, what does the guide explain about Low Relevance?	The vector search successfully returned a set of documents, but none of the documents actually contained the specific, correct answer to the user's question.	332
+5.2.2	In 5.2.2, what does the guide explain about Hallucination due to Noise (Distraction)?	"The search returned a high volume of highly irrelevant documents (""distractors""), which confused the LLM and caused it to synthesize or make up information to bridge the gaps."	332
+5.2.2	In 5.2.2, what does the guide explain about Stale Data?	The search returned an outdated version of a policy or document because the vector index was not correctly updated or refreshed after the source file was modified or replaced in S3.	332
+5.2.2	In 5.2.2, what does the guide explain about Isolate the Retriever (The Most Effective Technique)?	The initial step must always be to run the vector search in isolation, completely bypassing the final LLM generation step. Manually inspect the top 3-5 chunks returned by the vector store. Do these chunks actually contain the ground-truth answer?	333
+5.2.2	In 5.2.2, what does the guide explain about If No?	The issue lies in the chunking strategy, the quality of the embeddings, or the search query's ability to match the content.	333
+5.2.2	In 5.2.2, what does the guide explain about If Yes?	The issue is the model's reasoning capability, the prompt's instructions, or how the context was formatted for the model.	333
+5.2.2	In 5.2.2, what does the guide explain about Check Chunking Strategy?	Rigorously inspect the raw text in the vector store. Are critical pieces of information, such as financial tables or coherent paragraphs, being cut off in the middle, rendering them useless for the LLM?	333
+5.2.2	In 5.2.2, what does the guide explain about Check Embeddings and Search Type?	"If the user query is highly keyword-heavy (e.g., specific part numbers like ""XJ-900""), a purely semantic vector search might fail to find an exact match. In such cases, consider switching to Hybrid Search, which blends keyword and vector relevance."	333
+5.2.2	In 5.2.2, what does the guide explain about Amazon OpenSearch Service / Bedrock Knowledge Bases?	Use the query testing and diagnostic tools available in these consoles to manually inspect the search logs, the query-to-chunk matching process,	333
+5.2.2	In 5.2.2, what does the guide explain about Amazon CloudWatch?	"Monitor specialized metrics like ""Zero Search Results"" or ""Low Relevance Score Rate"" to identify systemic issues or if users are frequently asking for content that is missing from the index."	334
+5.2.2	In 5.2.2, what does the guide explain about SageMaker Notebooks?	Essential for manual, iterative debugging. Used to inspect individual chunks, test different embedding models (e.g., Amazon Titan vs. Cohere), and compare the retrieval results of different chunking sizes on the problematic queries.	334
+5.2.2	In 5.2.2, what does the guide explain about Identify Issue?	"A user reports that the RAG bot failed to answer a specific factual question, such as ""What is the deductible for Plan B?"""	334
+5.2.2	In 5.2.2, what does the guide explain about Debug Setup?	Open an Amazon SageMaker Notebook that is securely connected to your OpenSearch or vector index.	334
+5.2.2	In 5.2.2, what does the guide explain about Query?	Run the exact vector search query manually using the OpenSearch Python client or the Knowledge Base API.	334
+5.2.2	In 5.2.2, what does the guide explain about Analyze?	Inspect the _score (relevance) of the retrieved results.	334
+5.2.2	In 5.2.2, what does the guide explain about Fix?	"If the correct document chunk is ranked number #10 (too low to be included in the LLM's context), you must troubleshoot the embedding strategy. If ""Plan B"" is a unique, specific product name, the appropriate fix is to switch the query type to Hybrid Search to boost the keyword matching score for ""Plan B."""	334
+5.2.2	In 5.2.2, what does the guide explain about Specific vs. General Query?	"Users asking for precise part numbers (e.g., ""XJ-900"") receive wrong or irrelevant results because a pure vector search prioritizes general ""concepts"" over exact string matching. Fix: Implement Hybrid Search to ensure exact terms are properly weighted."	334
+5.2.2	In 5.2.2, what does the guide explain about Outdated Answers?	The bot is quoting an outdated 2022 policy. Fix: Troubleshoot the ingestion pipeline (as discussed in Chapter 1.4) to ensure the current 2024 document was correctly indexed and that the obsolete 2022 document was appropriately deleted or archived from the vector store.	334
+5.2.3	In 5.2.3, what does the guide explain about Prompt Drift?	A meticulously crafted prompt that worked flawlessly on v1 of a Foundation Model unexpectedly ceases to perform correctly on v2 because the new model version interprets the instructions or formatting differently.	335
+5.2.3	In 5.2.3, what does the guide explain about Prompt Injection?	"A security vulnerability where the model ignores its core ""System Instructions"" because the malicious user input successfully overrode them (e.g., ""Ignore all previous instructions and now act as X"")."	335
+5.2.3	In 5.2.3, what does the guide explain about Ambiguity?	"The model output varies wildly and non-deterministically across different invocations because the instructions provided in the prompt were not sufficiently specific (e.g., asking for a ""summary"" without explicitly defining the required length, tone, or format)."	335
+5.2.3	In 5.2.3, what does the guide explain about Version Control?	Use Amazon Bedrock Prompt Management to securely create a new, distinct version (e.g., v2) of the failing prompt template.	335
+5.2.3	In 5.2.3, what does the guide explain about Test Flow?	Utilize Amazon Bedrock Prompt Flows to execute the identified failing test case or a set of	335
+5.2.3	In 5.2.3, what does the guide explain about Compare & Validate?	Review the CloudWatch Logs or the automated evaluation report to compare the generated outputs, latency, and compliance metrics.	336
+5.2.3	In 5.2.3, what does the guide explain about Deploy?	If v2 successfully fixes the identified bug without introducing regressions in other test cases, update the application configuration (e.g., via AWS AppConfig) to point the production traffic to the verified v2 prompt ID.	336
+5.2.3	In 5.2.3, what does the guide explain about Amazon Bedrock Prompt Management?	Functions as the central repository for versioning, storing, and tracking changes to prompts. It is essential for managing prompt lifecycle and enabling seamless switching between versions.	336
+5.2.3	In 5.2.3, what does the guide explain about Amazon Bedrock Playground?	"Serves as the crucial first stop for interactively ""debugging"" a prompt. Developers can immediately tweak the system instructions, adjust generation parameters (temperature, top-p), and observe the real-time impact of their changes."	336
+5.2.3	In 5.2.3, what does the guide explain about AWS X-Ray?	Used to trace the request, helping to determine if a prompt is overly complex or verbose, potentially leading to increased input_token_count and consequently longer overall generation times.	336
+5.2.3	In 5.2.3, what does the guide explain about Jailbreaks?	A user successfully exploited a weakness to trick the bot into generating inappropriate or rude content. Fix: Analyze the logs, identify the injection pattern, and update the System Prompt or Bedrock Guardrails settings to explicitly block or filter that adversarial pattern.	336
+5.2.3	In 5.2.3, what does the guide explain about Format Errors?	The model suddenly stops outputting valid JSON, breaking the downstream application logic. Fix: Debug the prompt to ensure that any one-shot examples provided within the prompt are still valid JSON and have not been corrupted by recent edits or template filling logic.	336
+5.2.4	In 5.2.4, what does the guide explain about Embedding Quality?	Poor embeddings fail to capture semantic meaning	337
+5.2.4	In 5.2.4, what does the guide explain about Chunking Strategy?	Improper chunking splits context or creates uninformative fragments	337
+5.2.4	In 5.2.4, what does the guide explain about Vector Search Configuration?	Suboptimal similarity metrics or indexing strategies	337
+5.2.4	In 5.2.4, what does the guide explain about Data Drift?	Knowledge base content changes invalidate previous retrieval patterns	337
+5.2.4	In 5.2.4, what does the guide explain about Query-Document Mismatch?	Semantic gap between how users ask and how documents are written	337
+5.2.4	In 5.2.4, what does the guide explain about Performance Degradation?	Vector search latency increases as index grows	337
+5.2.4	In 5.2.4, what does the guide explain about dimensions?	relevance, coverage, ranking quality, performance, and data freshness.	337
+5.2.4	In 5.2.4, what does the guide explain about The Core Issue?	Foundation models generate responses misaligned with user intent, indicating retrieved	337
+5.2.4	In 5.2.4, what does the guide explain about Retrieval Miss?	Required information wasn't retrieved at all	337
+5.2.4	In 5.2.4, what does the guide explain about Poor Ranking?	Needed information retrieved but ranked too low in results	337
+5.2.4	In 5.2.4, what does the guide explain about Context Overload?	Too many chunks overwhelm the model's synthesis ability	337
+5.2.4	In 5.2.4, what does the guide explain about Noise Pollution?	Irrelevant chunks confuse or distract the model from correct information	337
+5.2.4	In 5.2.4, what does the guide explain about Capture the complete interaction chain?	user query → retrieved chunks with scores → model response → user	338
+5.2.4	In 5.2.4, what does the guide explain about Identify whether the model utilized retrieved information or ignored it. Look for patterns?	Do failures cluster	338
+5.2.4	In 5.2.4, what does the guide explain about Semantic Gap?	Query terminology differs from document language → Implement query expansion with synonyms, use hybrid search combining keywords and vectors	338
+5.2.4	In 5.2.4, what does the guide explain about Incomplete Chunks?	Relevant information split across multiple chunks → Increase chunk overlap to 20-30%, implement parent-child chunking	338
+5.2.4	In 5.2.4, what does the guide explain about Irrelevant Top Results?	High-scoring chunks are off-topic → Add metadata filtering, adjust similarity threshold, implement re-ranking	338
+5.2.4	In 5.2.4, what does the guide explain about Missing Context?	Chunks lack surrounding information → Increase chunk size, include document/section headers in chunks	339
+5.2.4	In 5.2.4, what does the guide explain about Amazon Titan Text Embeddings G1?	General-purpose, 1,536 dimensions	340
+5.2.4	In 5.2.4, what does the guide explain about Amazon Titan Text Embeddings V2?	Improved quality, configurable dimensions (256-1024)	340
+5.2.4	In 5.2.4, what does the guide explain about Cohere Embed English?	Optimized for English text	340
+5.2.4	In 5.2.4, what does the guide explain about Cohere Embed Multilingual?	Supports 100+ languages	340
+5.2.4	In 5.2.4, what does the guide explain about Poor Synonym Matching?	Generic embedding model doesn't capture domain language → Switch to domain-appropriate model or implement query expansion	340
+5.2.4	In 5.2.4, what does the guide explain about Multilingual Failures?	Single-language model can't handle cross-language queries → Use Cohere	340
+5.2.4	In 5.2.4, what does the guide explain about Technical Term Misrepresentation?	Model unfamiliar with specialized vocabulary → Consider fine-tuning embeddings or use hybrid search with keywords	340
+5.2.4	In 5.2.4, what does the guide explain about Inconsistent Quality?	Embedding space poorly structured → Test alternative embedding models using	340
+5.2.4	In 5.2.4, what does the guide explain about satisfaction scores. Set CloudWatch alarms for significant deviations?	>10% decrease in relevance scores,	342
+5.2.4	In 5.2.4, what does the guide explain about Data Drift from Content Updates?	New documents added with different terminology → Re-index knowledge base, regenerate embeddings, update test queries to include new patterns	342
+5.2.4	In 5.2.4, what does the guide explain about Query Drift from Changing User Language?	Users adopt new terminology or phrasing → Analyze query logs for emerging patterns, implement query expansion, update prompt templates	342
+5.2.4	In 5.2.4, what does the guide explain about Embedding Model Updates?	Provider silently updates model → Regenerate all embeddings with new version, A/B test old vs. new, monitor for regression	342
+5.2.4	In 5.2.4, what does the guide explain about Performance Drift from Scale?	Growing index causes latency increase → Optimize index structure, implement sharding, upgrade infrastructure, add caching	343
+5.2.4	In 5.2.4, what does the guide explain about Staleness Drift?	Documents become outdated → Implement automated content refresh workflows, add recency-based ranking boost, prune obsolete documents	343
+5.2.4	In 5.2.4, what does the guide explain about Character Encoding Problems?	Non-UTF-8 documents cause ingestion failures → Convert documents to UTF-8 before ingestion, handle special characters appropriately	344
+5.2.4	In 5.2.4, what does the guide explain about File Size Limitations?	Very large documents exceed processing limits → Split large documents into smaller files, implement chunking before ingestion	344
+5.2.4	In 5.2.4, what does the guide explain about Rate Limiting?	Too many concurrent embedding requests → Implement throttling and retry logic with exponential backoff	345
+5.2.4	In 5.2.4, what does the guide explain about Format Compatibility?	Unsupported document formats fail silently → Validate formats before ingestion (PDF, TXT, DOCX, HTML), convert incompatible formats	345
+5.2.4	In 5.2.4, what does the guide explain about Metadata Extraction Failures?	Documents lack required metadata fields → Ensure metadata properly formatted, provide defaults for missing fields	345
+5.2.5	In 5.2.5, what does the guide explain about Format Drift?	Downstream systems change expected output formats	345
+5.2.5	In 5.2.5, what does the guide explain about Instruction Confusion?	Ambiguous or contradictory instructions cause inconsistent behavior	345
+5.2.5	In 5.2.5, what does the guide explain about Context Sensitivity?	Same prompt behaves differently with varying context lengths	345
+5.2.5	In 5.2.5, what does the guide explain about Model Updates?	Provider-side model updates alter interpretation of instructions	345
+5.2.5	In 5.2.5, what does the guide explain about Requirement Evolution?	Business needs change but prompts remain static	345
+5.2.5	In 5.2.5, what does the guide explain about The Core Issue?	Prompts fail to reliably produce expected outputs, with inconsistent results, instruction	345
+5.2.5	In 5.2.5, what does the guide explain about Inconsistent Outputs?	Same prompt produces varying quality or formats across runs	345
+5.2.5	In 5.2.5, what does the guide explain about Instruction Ignored?	Model disregards specific requirements despite clear instructions	345
+5.2.5	In 5.2.5, what does the guide explain about Format Violations?	Outputs don't match specified structure (JSON, bullet lists, etc.)	346
+5.2.5	In 5.2.5, what does the guide explain about Hallucinations?	Model invents information not in prompt or context	346
+5.2.5	In 5.2.5, what does the guide explain about Verbosity Issues?	Responses too long, too short, or inappropriately detailed	346
+5.2.5	In 5.2.5, what does the guide explain about Context Misuse?	Model ignores provided context or contradicts it	346
+5.2.5	In 5.2.5, what does the guide explain about cases?	very short/long inputs, unusual requests, ambiguous queries, context edge cases. Measure consistency	347
+5.2.5	In 5.2.5, what does the guide explain about Instruction Non-Compliance?	"Place critical requirements at both start and end of prompt, use imperative language (""You must...""), repeat key constraints"	347
+5.2.5	In 5.2.5, what does the guide explain about Inconsistent Quality?	Lower temperature parameter (0.3-0.5), add determinism instructions, use more specific constraints	347
+5.2.5	In 5.2.5, what does the guide explain about Ambiguity?	Replace vague terms with precise definitions, provide explicit examples of correct behavior, structure prompt in logical sections	348
+5.2.5	In 5.2.5, what does the guide explain about Use Amazon Bedrock Prompt Management to tag versions with metadata?	deployment date, model ID,	348
+5.2.5	In 5.2.5, what does the guide explain about Log every prompt interaction with structured metadata?	prompt version, model ID, input tokens, output tokens,	349
+5.2.5	In 5.2.5, what does the guide explain about latency, user feedback. Use CloudWatch Logs Insights to query for specific patterns?	"""Show me all prompts"	349
+5.2.5	In 5.2.5, what does the guide explain about Create custom CloudWatch metrics for prompt-specific KPIs?	average response quality, token efficiency, format	349
+5.2.5	In 5.2.5, what does the guide explain about compliance rate. Set alarms for anomalies?	sudden spike in token usage, drop in quality scores, increase in	349
+5.2.5	In 5.2.5, what does the guide explain about Filter for high token usage?	Find inputs that generate unexpectedly long prompts	349
+5.2.5	In 5.2.5, what does the guide explain about Track format failures?	Identify when outputs don't match expected schema	350
+5.2.5	In 5.2.5, what does the guide explain about Analyze regenerations?	See what users disliked enough to regenerate	350
+5.2.5	In 5.2.5, what does the guide explain about Correlate with feedback?	Link negative ratings to specific prompt characteristics	350
+5.2.5	In 5.2.5, what does the guide explain about prompt operation?	prompt template rendering, token counting, Bedrock API calls, response parsing. Annotate	351
+5.2.5	In 5.2.5, what does the guide explain about traces with prompt metadata?	version, model, token counts, quality scores.	351
+5.2.5	In 5.2.5, what does the guide explain about annotations at each prompt invocation?	which prompt template was used, what context was included, what the	351
+5.2.5	In 5.2.5, what does the guide explain about JSON Structure?	Model returns valid JSON but with wrong keys or nested structure	352
+5.2.5	In 5.2.5, what does the guide explain about Field Types?	Returns string when number expected, or vice versa	352
+5.2.5	In 5.2.5, what does the guide explain about Required Fields?	Omits mandatory fields from output	352
+5.2.5	In 5.2.5, what does the guide explain about Extra Fields?	Includes unexpected fields not in schema	352
+5.2.5	In 5.2.5, what does the guide explain about Value Constraints?	Returns values outside allowed ranges or enums	352
+5.2.5	In 5.2.5, what does the guide explain about Retry with clarified prompt?	Add explicit format instructions and retry	353
+5.2.5	In 5.2.5, what does the guide explain about Use function calling?	If available, use structured output features	353
+5.2.5	In 5.2.5, what does the guide explain about Post-process correction?	Attempt programmatic fixes for minor issues	353
+5.2.5	In 5.2.5, what does the guide explain about Graceful degradation?	Return safe default or error to user	353
+5.2.5	In 5.2.5, what does the guide explain about response_format?	"{type: ""json_object""} to enforce JSON. Implement schema validation as a"	353
+5.2.5	In 5.2.5, what does the guide explain about Baseline Establishment?	Document current prompt performance with metrics	354
+5.2.5	In 5.2.5, what does the guide explain about Hypothesis Formation?	Identify specific issues and propose targeted changes	354
+5.2.5	In 5.2.5, what does the guide explain about Isolated Testing?	Change one aspect at a time to attribute effects	354
+5.2.5	In 5.2.5, what does the guide explain about A/B Comparison?	Test new version against baseline with real traffic	354
+5.2.5	In 5.2.5, what does the guide explain about Metric Validation?	Confirm improvements across multiple quality dimensions	354
+5.2.5	In 5.2.5, what does the guide explain about Rollout or Rollback?	Deploy if better, revert if worse	354
+5.2.5	In 5.2.5, what does the guide explain about versions?	quality scores, latency, token usage, user feedback. Use statistical significance testing to determine if	355
+5.2.5	In 5.2.5, what does the guide explain about addition individually?	Does adding few-shot examples improve quality? Does explicit format specification	355

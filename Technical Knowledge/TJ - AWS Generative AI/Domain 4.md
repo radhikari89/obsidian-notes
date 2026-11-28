@@ -1,0 +1,20 @@
+# Domain 4 — 12%
+
+[[00 Dashboard]]
+
+- [ ] [[4.1.1 Develop Token Efficiency Systems]]
+- [ ] [[4.1.2 Create Cost-Effective Model Selection Frameworks]]
+- [ ] [[4.1.3 Develop High-Performance FM Systems]]
+- [ ] [[4.1.4 Create Intelligent Caching Systems]]
+- [ ] [[4.2.1 Create Responsive AI Systems]]
+- [ ] [[4.2.2 Enhance Retrieval Performance for FM Augmentation]]
+- [ ] [[4.2.3 Implement FM Throughput Optimization]]
+- [ ] [[4.2.4 Enhance FM Performance Through Model Configuration]]
+- [ ] [[4.2.5 Create Efficient Resource Allocation Systems]]
+- [ ] [[4.2.6 Optimize FM System Performance Across the Workflow]]
+- [ ] [[4.3.1 Create Holistic Observability Systems]]
+- [ ] [[4.3.2 Implement Comprehensive GenAI Monitoring Systems]]
+- [ ] [[4.3.3 Develop Integrated Observability Solutions]]
+- [ ] [[4.3.4 Create Tool Performance Frameworks]]
+- [ ] [[4.3.5 Create Vector Store Operational Management Systems]]
+- [ ] [[4.3.6 Develop FM-Specific Troubleshooting Frameworks]]
