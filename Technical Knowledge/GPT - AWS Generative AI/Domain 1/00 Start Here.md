@@ -73,3 +73,10 @@ All 28 published skills have a note, recall deck and practice file. This is a fi
 ## Intensive revision
 
 232 flashcards; 28 additional multiple-choice scenarios. See [[01 Revision audit]] for evidence status. Earlier counts above refer to baseline.
+
+
+## November review update
+
+[[02 Official objective checklist]] · [[03 Validation status]]
+
+[[1.1.3a Six pillars and Generative AI Lens]] · [[1.1.3b Standardized technical components]]
