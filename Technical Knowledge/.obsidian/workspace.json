@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "GPT - AWS Generative AI/Domain 1/Task 1.1/1.1.1 Architecture and requirements.md",
-                "mode": "preview",
+                "file": "ETC - AWS Generative AI/Vicz-notes/01 - AI and model fundamentals.md",
+                "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "1.1.1 Architecture and requirements"
+              "title": "01 - AI and model fundamentals"
             }
           }
         ]
@@ -99,7 +99,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "GPT - AWS Generative AI/Domain 1/Task 1.1/1.1.1 Architecture and requirements.md",
+                "file": "ETC - AWS Generative AI/Vicz-notes/01 - AI and model fundamentals.md",
                 "collapseAll": true,
                 "extraContext": true,
                 "sortOrder": "alphabetical",
@@ -200,41 +200,41 @@
   },
   "active": "abbc9dc31818cea1",
   "lastOpenFiles": [
-    "GPT - AWS Generative AI/Domain 1/Task 1.1/1.1.1 Architecture and requirements - Cards.md",
+    "ETC - AWS Generative AI/Vicz-notes/00 - Study index and references.md",
+    "ETC - AWS Generative AI/AIP-C01_Vicsz_Obsidian_Flashcards_v3.md",
+    "ETC - AWS Generative AI/Vicz-notes/000 - about.md",
+    "ETC - AWS Generative AI/Vicz-notes/10 - Production patterns and architecture scenarios.md",
+    "ETC - AWS Generative AI/Vicz-notes/09 - SageMaker and data pipelines.md",
+    "ETC - AWS Generative AI/Vicz-notes/08 - Security, privacy and governance.md",
+    "ETC - AWS Generative AI/Vicz-notes/07 - Evaluation and observability.md",
+    "ETC - AWS Generative AI/Vicz-notes/06 - Agents, orchestration and MCP.md",
+    "ETC - AWS Generative AI/Vicz-notes/05 - Databases and retrieval architecture.md",
+    "ETC - AWS Generative AI/Vicz-notes/04 - RAG and Knowledge Bases.md",
+    "ETC - AWS Generative AI/Vicz-notes/03 - Bedrock essentials and APIs.md",
+    "ETC - AWS Generative AI/Vicz-notes/02 - AWS AI services.md",
+    "ETC - AWS Generative AI/Vicz-notes/01 - AI and model fundamentals.md",
+    "ETC - AWS Generative AI/Vicz-notes/about.md",
+    "ETC - AWS Generative AI/Vicz-notes",
+    "GPT - AWS Generative AI/Domain 1/Task 1.1/1.1.3 Reusable architecture.md",
+    "GPT - AWS Generative AI/Domain 1/Task 1.1/1.1.3 Reusable architecture - Cards.md",
+    "ETC - AWS Generative AI/AIP-C01_Vicsz_Obsidian_Flashcards.md",
+    "GPT - AWS Generative AI/Domain 1/Task 1.1/1.1.3 Reusable architecture - Practice.md",
+    "ETC - AWS Generative AI/AIP-C01_Vicsz_Obsidian_Flashcards_v2.md",
+    "ETC - AWS Generative AI",
+    "New folder",
     "GPT - AWS Generative AI/Domain 1/Task 1.1/1.1.1 Architecture and requirements.md",
+    "GPT - AWS Generative AI/Domain 1/Task 1.1/1.1.1 Architecture and requirements - Cards.md",
     "GPT - AWS Generative AI/Domain 1/Task 1.1/1.1.3b Standardized technical components - Practice.md",
     "GPT - AWS Generative AI/Domain 1/Task 1.1/1.1.3b Standardized technical components - Cards.md",
     "GPT - AWS Generative AI/Domain 1/Task 1.1/1.1.3a Six pillars and Generative AI Lens - Practice.md",
     "GPT - AWS Generative AI/Domain 1/Task 1.1/1.1.3b Standardized technical components.md",
     "GPT - AWS Generative AI/Domain 1/Task 1.1/1.1.1 Architecture and requirements - Practice.md",
-    "GPT - AWS Generative AI/Domain 1/Task 1.1/1.1.3a Six pillars and Generative AI Lens - Cards.md",
-    "GPT - AWS Generative AI/Domain 1/Task 1.1/1.1.3a Six pillars and Generative AI Lens.md",
-    "GPT - AWS Generative AI/Domain 1/Task 1.6/1.6.6 Prompt orchestration.md",
-    "GPT - AWS Generative AI/Domain 1/Task 1.6/1.6.5 Iterative prompt optimization.md",
-    "GPT - AWS Generative AI/Domain 1/Task 1.6/1.6.6 Prompt orchestration - Practice.md",
-    "GPT - AWS Generative AI/Domain 1/Task 1.6/1.6.4 Prompt quality assurance.md",
-    "GPT - AWS Generative AI/Domain 1/Task 1.6/1.6.6 Prompt orchestration - Cards.md",
-    "GPT - AWS Generative AI/Domain 1/Task 1.6/1.6.5 Iterative prompt optimization - Practice.md",
-    "GPT - AWS Generative AI/Domain 1/Task 1.6/1.6.5 Iterative prompt optimization - Cards.md",
-    "GPT - AWS Generative AI/Domain 1/Task 1.6/1.6.4 Prompt quality assurance - Cards.md",
-    "GPT - AWS Generative AI/Domain 1/Task 1.6/1.6.4 Prompt quality assurance - Practice.md",
-    "GPT - AWS Generative AI/Domain 1/Task 1.6/1.6.3 Prompt governance - Practice.md",
-    "GPT - AWS Generative AI/Domain 1/Task 1.6/1.6.3 Prompt governance.md",
-    "GPT - AWS Generative AI/Domain 1/Task 1.6/1.6.2 Conversation context.md",
-    "GPT - AWS Generative AI/Domain 1/Task 1.6/1.6.3 Prompt governance - Cards.md",
-    "GPT - AWS Generative AI/Domain 1/Task 1.6/1.6.2 Conversation context - Cards.md",
-    "GPT - AWS Generative AI/Domain 1/Task 1.6/1.6.2 Conversation context - Practice.md",
-    "GPT - AWS Generative AI/Domain 1/Task 1.6/1.6.1 Prompt instructions.md",
-    "GPT - AWS Generative AI/Domain 1/Task 1.6/1.6.1 Prompt instructions - Practice.md",
     "GPT - AWS Generative AI/Domain 1/Task 1.6",
     "GPT - AWS Generative AI/Domain 1/Task 1.5",
     "GPT - AWS Generative AI/Domain 1/Task 1.4",
     "GPT - AWS Generative AI/Domain 1/Task 1.3",
     "GPT - AWS Generative AI/Domain 1/Task 1.2",
     "GPT - AWS Generative AI/Domain 1/Task 1.1",
-    "GPT - AWS Generative AI/Domain 1",
-    "GPT - AWS Generative AI",
-    "New folder",
-    "TJ - AWS Generative AI/Flashcards/Domain 3"
+    "GPT - AWS Generative AI/Domain 1"
   ]
 }
