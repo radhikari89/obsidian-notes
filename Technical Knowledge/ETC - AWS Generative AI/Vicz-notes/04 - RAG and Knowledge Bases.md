@@ -7,66 +7,181 @@ tags: [aws, aip-c01, flashcards, genai]
 
 #flashcards
 
-What does a Bedrock Knowledge Base manage?::It manages supported document ingestion, chunking, embedding generation and retrieval through a connected data store, reducing the code needed to build a retrieval pipeline.
+## Quick Summary
 
-When prefer managed Knowledge Bases over custom RAG (retrieval-augmented generation)?::Choose managed Knowledge Bases when supported data sources and retrieval options meet requirements and you want AWS to handle most ingestion and search plumbing.
+Retrieval-Augmented Generation (RAG) supplies relevant external knowledge to a foundation model at inference time without retraining its weights.
 
-When prefer custom RAG (retrieval-augmented generation)?::Build custom Retrieval-Augmented Generation (RAG) when required parsing, ranking, authorization or indexing behavior cannot be achieved with managed features.
+Amazon Bedrock Knowledge Bases (KB) simplifies the implementation of RAG by managing supported ingestion, indexing and retrieval operations.
 
-What must happen after updating an S3 (Simple Storage Service) Knowledge Base source?::Run a supported ingestion job to synchronize changed documents with the index; uploading a file alone does not guarantee immediate retrieval of its contents.
+### RAG Architecture
 
-What does StartIngestionJob do?::StartIngestionJob processes supported source changes so new, modified or deleted documents are reflected in the Knowledge Base index.
+```mermaid
+flowchart TD
+    A[Source Documents] --> B[Parsing]
+    B --> C[Chunking]
+    C --> D[Embedding Model]
+    D --> E[(Vector Store)]
+    Q[User Query] --> F[Retrieval]
+    E --> F
+    F --> G[Reranking]
+    G --> H[Prompt + Retrieved Context]
+    H --> I[Foundation Model]
+    I --> J[Answer + Citations]
+```
 
-What is a document chunk?::A chunk is a smaller passage extracted from a document. A long manual might be split into sections so search returns only relevant passages.
+### Key Architectural Decisions
 
-What does chunk overlap protect against?::Overlap repeats some text between adjacent chunks so a sentence or idea split at a boundary remains understandable during retrieval.
+| Requirement | Approach |
+|---|---|
+| Frequently changing knowledge | RAG |
+| Persistent model behavior change | Fine-tuning |
+| Less implementation overhead | Bedrock Knowledge Bases |
+| Specialized retrieval requirements | Custom RAG |
+| Exact identifiers and similar meaning | Hybrid search |
+| Precise matching with broader context | Hierarchical chunking |
+| Improve candidate ordering | Reranking |
+| Restrict accessible documents | Authorization + metadata filters |
+| Debug retrieval separately | Retrieve API |
 
-When try semantic chunking?::Try semantic chunking when splitting at meaningful topic boundaries is likely to preserve context better than cutting every fixed number of tokens.
+## 1. RAG Fundamentals
 
-What is hierarchical chunking?::Hierarchical chunking embeds smaller child passages for precise search and returns their larger parent passages for surrounding context.
+What problem does RAG solve?::It supplies external, domain-specific or current knowledge that a foundation model may not possess.
 
-What can overly large chunks cause?::Large chunks can include unrelated material, dilute retrieval precision and consume more model input tokens.
+How does RAG differ from fine-tuning?::RAG changes the context supplied during inference; fine-tuning changes learned model behavior through training.
 
-What can overly small chunks cause?::Small chunks can lose necessary surrounding context, such as a policy exception separated from the rule it modifies.
+Does RAG eliminate hallucinations?::No. Incorrect retrieval, incomplete evidence or poor generation can still produce unsupported answers.
 
-What is Knowledge Base metadata used for?::Metadata attaches attributes such as tenant, product and source to documents or chunks, allowing scoped retrieval and traceable results.
+What are the two main phases of RAG?::Ingestion and indexing (prepare knowledge); retrieval and generation (answer questions using that knowledge).
 
-What does an S3 (Simple Storage Service) source metadata sidecar look like?::For an Amazon Simple Storage Service (S3) document named policy.pdf, the matching metadata sidecar is policy.pdf.metadata.json.
+What does Amazon Bedrock Knowledge Bases manage?::Supported data ingestion, parsing, chunking, embedding, indexing and retrieval, with optional answer generation.
 
-Does metadata filtering replace authorization?::No. Metadata filters narrow search results; trusted application authorization must determine which filters and resources the caller may access.
+When prefer Bedrock Knowledge Bases over custom RAG?::When its supported features meet requirements and reducing development and operational overhead is important.
 
-How do tenant metadata filters help RAG (retrieval-augmented generation)?::The application derives the authorized tenant identifier from trusted identity information and applies it to retrieval, rather than trusting a tenant identifier supplied in the prompt.
+When prefer custom RAG?::When specialized parsing, indexing, authorization, retrieval or ranking requirements exceed managed capabilities.
 
-What is hybrid search?::Hybrid search combines keyword matching with vector similarity so both exact identifiers and semantically related text can be found.
+## 2. Data Ingestion and Synchronization
 
-When does hybrid retrieval often outperform vector-only?::Hybrid search helps when a query contains a specific error code as well as a natural-language description of the problem.
+What is the typical vector-based ingestion pipeline?::Source documents → parsing → chunking → embedding → vector indexing.
 
-What does a reranker do?::A reranker scores initially retrieved passages again to put the most relevant ones first, improving the context sent to the generation model.
+What does StartIngestionJob do?::Synchronizes supported source changes, including new, modified and deleted documents, with the Knowledge Base index.
 
-What should be checked before changing a model for bad RAG (retrieval-augmented generation) answers?::Inspect whether the right documents were retrieved, whether chunks preserve context, and whether filters and source freshness are correct before blaming the generation model.
+Does uploading a document to Amazon S3 immediately update a Knowledge Base?::Not necessarily. For an ingestion-job-based source, synchronization must complete before the updated content becomes retrievable.
 
-How can you test retrieval independently of generation?::Use Retrieve and a labeled relevance dataset to measure whether expected passages appear in search results, without introducing generation errors.
+How can S3 synchronization be automated?::Use S3 events to trigger a workflow that batches changes, starts ingestion jobs and handles retries and concurrency.
 
-What makes grounded output verifiable?::Citations and source references let users inspect the evidence supporting a generated answer; citations alone do not guarantee correctness.
+When use Bedrock Data Automation (BDA) for ingestion?::When complex documents, images, audio or video require supported content extraction before retrieval.
 
-What is the first step in a typical RAG (retrieval-augmented generation) pipeline?::Prepare trusted source documents, clean or parse them and ingest them into the retrieval pipeline before answering questions.
+## 3. Chunking Strategies
 
-What follows chunk creation in a vector RAG (retrieval-augmented generation) pipeline?::Generate numerical embeddings for chunks and index them with associated text and metadata so they can be retrieved by similarity.
+What is a document chunk?::A smaller passage extracted from a document for independent indexing and retrieval.
 
-Why keep source references with retrieved chunks?::Source references let users verify citations and engineers trace a bad answer back to the original document or ingestion process.
+What are the main Bedrock text chunking strategies?::Default, fixed-size, semantic, hierarchical and no chunking.
 
-What is the approximate default Bedrock Knowledge Bases chunk size?::The default strategy commonly targets about 300 tokens per chunk. Confirm the current Bedrock documentation and parsing configuration before treating this as a fixed limit.
+What is the default Bedrock Knowledge Bases chunk size?::Approximately 300 tokens, respecting sentence boundaries.
 
-How can S3 (Simple Storage Service) changes trigger Knowledge Base synchronization?::An Amazon S3 event can trigger a workflow that batches changes and calls StartIngestionJob, handling retries and concurrent ingestion limits.
+What is fixed-size chunking?::Split text using a configurable token limit and overlap percentage.
 
-When is Bedrock Data Automation useful before retrieval?::Use Bedrock Data Automation when scanned or multimodal documents need structured extraction before indexing, rather than building all parsing logic yourself.
+Why use chunk overlap?::Preserve information across boundaries, such as a policy rule ending in one chunk and its exception beginning in another.
 
-What is the difference between a vector and a retrieved chunk?::A vector is the numerical representation used for search; the retrieved chunk is the associated human-readable passage and its metadata.
+What is semantic chunking?::Split text at meaningful changes in subject rather than relying only on a fixed token count.
 
-A search finds the right policy heading but misses the exception in the following paragraph. What chunking change might help?::Increase overlap or use hierarchical chunking so retrieval preserves surrounding context; verify the improvement with retrieval evaluation.
+What is hierarchical chunking?::Search smaller child chunks and return larger parent chunks to balance precise matching with broader context.
 
-Relevant passages appear in the initial results but are ranked below irrelevant ones. What should you try?::A reranker to improve the ordering of retrieved candidates before passing them to the generation model.
+When use no chunking?::When documents are already appropriately segmented or chunking is handled externally.
 
-A retrieval system misses exact product identifiers despite finding semantically related documents. What search method should you test?::Hybrid search, combining lexical keyword matching with vector similarity.
+What is the trade-off between small and large chunks?::Small chunks improve matching precision but may lose context; large chunks preserve context but can introduce noise and increase input tokens.
 
-Source and caveats: [[00 - Study index and references]].
+Why can hierarchical retrieval return fewer results than requested?::Multiple matching child chunks may belong to the same parent chunk.
+
+## 4. Embeddings and Vector Stores
+
+What is an embedding?::A numerical vector representing characteristics of content so semantic similarity can be measured.
+
+What is the difference between an embedding and a chunk?::An embedding represents content numerically for search; a chunk contains the actual evidence used for generation.
+
+Why must query and document embeddings be compatible?::Similarity comparisons are meaningful only when vectors occupy compatible semantic spaces.
+
+Why does changing an embedding model usually require reindexing?::The new model may produce different dimensions or semantic representations, making existing vectors incompatible.
+
+What information is associated with an indexed vector?::Source content, metadata and source references, allowing relevant evidence to be recovered and traced.
+
+## 5. Metadata and Authorization
+
+What is metadata in a Knowledge Base?::Descriptive attributes such as tenant, product, category or modification date used for filtering and traceability.
+
+What is an example of an S3 metadata sidecar filename?::For policy.pdf, use policy.pdf.metadata.json.
+
+How can metadata improve retrieval relevance?::Restrict candidates to applicable documents, such as policies for a specific product or date range.
+
+Does metadata filtering replace authorization?::No. Trusted application logic must determine which documents and filters the authenticated caller is permitted to access.
+
+How should tenant isolation be enforced in RAG?::Derive tenant identity from trusted authentication data and enforce mandatory retrieval restrictions before generation.
+
+Do Bedrock Guardrails automatically inspect retrieved Knowledge Base references?::No. Runtime Guardrails evaluate applicable model inputs and generated responses, not the retrieved references themselves.
+
+## 6. Retrieval and Ranking
+
+What is semantic search?::Retrieve content by similarity of meaning using embeddings.
+
+What is keyword search?::Retrieve content through lexical matching, useful for identifiers, names and error codes.
+
+What is hybrid search?::Combine semantic and keyword retrieval to capture both conceptual similarity and exact matches.
+
+When is hybrid search particularly useful?::When queries contain exact identifiers alongside natural-language descriptions, such as "E403 during login."
+
+What does a reranker do?::Rescore retrieved candidates for relevance and improve their ordering before generation.
+
+Can a reranker recover a document missing from the candidate set?::No. Initial retrieval must find the document before reranking can prioritize it.
+
+What is top-K retrieval?::Select up to K of the highest-ranked retrieval candidates.
+
+What is the trade-off when increasing top-K?::More candidates may improve recall but can increase noise, latency and generation input cost.
+
+## 7. Bedrock Knowledge Base APIs
+
+When use Retrieve?::When only retrieved evidence is needed or the application requires control over context assembly, generation or evaluation.
+
+When use RetrieveAndGenerate?::When Bedrock should retrieve relevant evidence and generate an answer through an integrated workflow.
+
+What does a Retrieve result contain?::Retrieved content, relevance score, metadata and source location.
+
+How do fully managed and custom Knowledge Bases differ in search configuration?::Fully managed KBs use managedSearchConfiguration with hybrid search; custom KBs use vectorSearchConfiguration with supported search options.
+
+## 8. Evaluation and Troubleshooting
+
+What should be investigated first when RAG produces poor answers?::Source freshness, parsing, chunking, retrieval relevance, filters and ranking before changing the generation model.
+
+How can retrieval be evaluated independently?::Use Retrieve with labeled queries and expected relevant passages, without involving answer generation.
+
+What does Recall@K measure?::The proportion of known relevant items found within the first K retrieved results.
+
+What does Precision@K measure?::The proportion of the first K retrieved results that are relevant.
+
+What is groundedness or faithfulness?::The degree to which generated claims are supported by the retrieved evidence.
+
+Why are citations important?::They connect generated claims to inspectable source evidence, although they do not guarantee correctness.
+
+## 9. Scenario-Based Flashcards
+
+A support assistant finds similar descriptions but misses exact error codes. What should you try?::Hybrid search to combine keyword matching with semantic similarity.
+
+A policy heading is retrieved but its exception is missing. What should you investigate?::Chunk boundaries, overlap and hierarchical chunking to preserve surrounding context.
+
+Relevant passages are retrieved but ranked below irrelevant passages. What should you try?::Reranking to improve candidate ordering.
+
+Relevant documents never appear in the candidate set. Will reranking fix the problem?::No. Improve ingestion, chunking, query formulation, filters or initial retrieval.
+
+A recently updated policy is missing from answers. What should you check?::Whether ingestion completed successfully and the index reflects the latest source content.
+
+The correct passage is retrieved but the answer contradicts it. What should you investigate?::Prompt grounding, context assembly and generation behavior rather than retrieval alone.
+
+A user requests another tenant's confidential documents. How should the system respond?::Enforce authorization and tenant restrictions before retrieval; never rely solely on prompt instructions.
+
+A Java backend needs custom citation formatting and prompt construction. Which API should it use?::Retrieve followed by a separate foundation model invocation.
+
+## Official AWS References
+
+- https://docs.aws.amazon.com/bedrock/latest/userguide/knowledge-base.html
+- https://docs.aws.amazon.com/bedrock/latest/userguide/kb-chunking.html
+- https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-retrieve.html
+- https://docs.aws.amazon.com/bedrock/latest/userguide/kb-test-config.html

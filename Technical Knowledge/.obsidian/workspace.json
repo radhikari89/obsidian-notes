@@ -4,21 +4,21 @@
     "type": "split",
     "children": [
       {
-        "id": "f64b3e32c9f14d82",
+        "id": "75195c925fc286e3",
         "type": "tabs",
         "children": [
           {
-            "id": "abbc9dc31818cea1",
+            "id": "e3588442f803e48b",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "ETC - AWS Generative AI/Vicz-notes/01 - AI and model fundamentals.md",
+                "file": "ETC - AWS Generative AI/Vicz-notes/04 - RAG and Knowledge Bases.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "01 - AI and model fundamentals"
+              "title": "04 - RAG and Knowledge Bases"
             }
           }
         ]
@@ -55,7 +55,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "",
+                "query": "tag:#flashcards",
                 "matchingCase": false,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -99,7 +99,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "ETC - AWS Generative AI/Vicz-notes/01 - AI and model fundamentals.md",
+                "file": "ETC - AWS Generative AI/Vicz-notes/000 - about.md",
                 "collapseAll": true,
                 "extraContext": true,
                 "sortOrder": "alphabetical",
@@ -180,7 +180,8 @@
               "title": "Notes Review Queue"
             }
           }
-        ]
+        ],
+        "currentTab": 5
       }
     ],
     "direction": "horizontal",
@@ -198,10 +199,9 @@
       "obsidian-spaced-repetition:Review flashcards": false
     }
   },
-  "active": "abbc9dc31818cea1",
+  "active": "e3588442f803e48b",
   "lastOpenFiles": [
-    "ETC - AWS Generative AI/Vicz-notes/00 - Study index and references.md",
-    "ETC - AWS Generative AI/AIP-C01_Vicsz_Obsidian_Flashcards_v3.md",
+    "ETC - AWS Generative AI/Vicz-notes/03 - Bedrock essentials and APIs.md",
     "ETC - AWS Generative AI/Vicz-notes/000 - about.md",
     "ETC - AWS Generative AI/Vicz-notes/10 - Production patterns and architecture scenarios.md",
     "ETC - AWS Generative AI/Vicz-notes/09 - SageMaker and data pipelines.md",
@@ -210,15 +210,17 @@
     "ETC - AWS Generative AI/Vicz-notes/06 - Agents, orchestration and MCP.md",
     "ETC - AWS Generative AI/Vicz-notes/05 - Databases and retrieval architecture.md",
     "ETC - AWS Generative AI/Vicz-notes/04 - RAG and Knowledge Bases.md",
-    "ETC - AWS Generative AI/Vicz-notes/03 - Bedrock essentials and APIs.md",
-    "ETC - AWS Generative AI/Vicz-notes/02 - AWS AI services.md",
     "ETC - AWS Generative AI/Vicz-notes/01 - AI and model fundamentals.md",
+    "ETC - AWS Generative AI/Vicz-notes/02 - AWS AI services.md",
+    "GPT - AWS Generative AI/Domain 1/Task 1.1/1.1.3a Six pillars and Generative AI Lens.md",
+    "GPT - AWS Generative AI/Domain 1/Task 1.1/1.1.3 Reusable architecture - Practice.md",
+    "GPT - AWS Generative AI/Domain 1/Task 1.1/1.1.3 Reusable architecture - Cards.md",
+    "ETC - AWS Generative AI/Vicz-notes/00 - Study index and references.md",
+    "ETC - AWS Generative AI/AIP-C01_Vicsz_Obsidian_Flashcards_v3.md",
     "ETC - AWS Generative AI/Vicz-notes/about.md",
     "ETC - AWS Generative AI/Vicz-notes",
     "GPT - AWS Generative AI/Domain 1/Task 1.1/1.1.3 Reusable architecture.md",
-    "GPT - AWS Generative AI/Domain 1/Task 1.1/1.1.3 Reusable architecture - Cards.md",
     "ETC - AWS Generative AI/AIP-C01_Vicsz_Obsidian_Flashcards.md",
-    "GPT - AWS Generative AI/Domain 1/Task 1.1/1.1.3 Reusable architecture - Practice.md",
     "ETC - AWS Generative AI/AIP-C01_Vicsz_Obsidian_Flashcards_v2.md",
     "ETC - AWS Generative AI",
     "New folder",
@@ -228,7 +230,6 @@
     "GPT - AWS Generative AI/Domain 1/Task 1.1/1.1.3b Standardized technical components - Cards.md",
     "GPT - AWS Generative AI/Domain 1/Task 1.1/1.1.3a Six pillars and Generative AI Lens - Practice.md",
     "GPT - AWS Generative AI/Domain 1/Task 1.1/1.1.3b Standardized technical components.md",
-    "GPT - AWS Generative AI/Domain 1/Task 1.1/1.1.1 Architecture and requirements - Practice.md",
     "GPT - AWS Generative AI/Domain 1/Task 1.6",
     "GPT - AWS Generative AI/Domain 1/Task 1.5",
     "GPT - AWS Generative AI/Domain 1/Task 1.4",
