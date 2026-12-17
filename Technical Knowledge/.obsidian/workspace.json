@@ -13,15 +13,30 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "ETC - AWS Generative AI/Vicz-notes/04.0 - RAG And Knowledge Bases - Terminologies.md",
+                "file": "ETC - AWS Generative AI/Vicz-notes/05.0 - Databases and retrieval architecture.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "04.0 - RAG And Knowledge Bases - Terminologies"
+              "title": "05.0 - Databases and retrieval architecture"
+            }
+          },
+          {
+            "id": "dfedb9d9f97aa042",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "ETC - AWS Generative AI/Vicz-notes/05.1 - Databases and retrieval architecture (GPT enhanced).md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "05.1 - Databases and retrieval architecture (GPT enhanced)"
             }
           }
-        ]
+        ],
+        "currentTab": 1
       }
     ],
     "direction": "vertical"
@@ -199,21 +214,22 @@
       "obsidian-spaced-repetition:Review flashcards": false
     }
   },
-  "active": "e3588442f803e48b",
+  "active": "633278dac4a158d6",
   "lastOpenFiles": [
+    "ETC - AWS Generative AI/Vicz-notes/05.0 - Databases and retrieval architecture.md",
+    "ETC - AWS Generative AI/Vicz-notes/05.1 - Databases and retrieval architecture (GPT enhanced).md",
+    "ETC - AWS Generative AI/Vicz-notes/06 - Agents, orchestration and MCP.md",
+    "ETC - AWS Generative AI/Vicz-notes/07 - Evaluation and observability.md",
+    "ETC - AWS Generative AI/Vicz-notes/04.1 - RAG and Knowledge Bases.md",
+    "ETC - AWS Generative AI/Vicz-notes/04.0 - RAG And Knowledge Bases - Terminologies.md",
     "ETC - AWS Generative AI/Vicz-notes/03 - Bedrock essentials and APIs.md",
     "ETC - AWS Generative AI/Vicz-notes/04 - RAG and Knowledge Bases.md",
-    "ETC - AWS Generative AI/Vicz-notes/04.1 - RAG and Knowledge Bases.md",
     "ETC - AWS Generative AI/Vicz-notes/04 - RAG And Knowledge Bases - Terminologies.md",
-    "ETC - AWS Generative AI/Vicz-notes/04.0 - RAG And Knowledge Bases - Terminologies.md",
     "04 - RAG And Knowledge Bases - Terminologies.md",
     "ETC - AWS Generative AI/Vicz-notes/000 - about.md",
     "ETC - AWS Generative AI/Vicz-notes/10 - Production patterns and architecture scenarios.md",
     "ETC - AWS Generative AI/Vicz-notes/09 - SageMaker and data pipelines.md",
     "ETC - AWS Generative AI/Vicz-notes/08 - Security, privacy and governance.md",
-    "ETC - AWS Generative AI/Vicz-notes/07 - Evaluation and observability.md",
-    "ETC - AWS Generative AI/Vicz-notes/06 - Agents, orchestration and MCP.md",
-    "ETC - AWS Generative AI/Vicz-notes/05 - Databases and retrieval architecture.md",
     "ETC - AWS Generative AI/Vicz-notes/01 - AI and model fundamentals.md",
     "ETC - AWS Generative AI/Vicz-notes/02 - AWS AI services.md",
     "GPT - AWS Generative AI/Domain 1/Task 1.1/1.1.3a Six pillars and Generative AI Lens.md",
@@ -229,7 +245,6 @@
     "ETC - AWS Generative AI",
     "New folder",
     "GPT - AWS Generative AI/Domain 1/Task 1.1/1.1.1 Architecture and requirements.md",
-    "GPT - AWS Generative AI/Domain 1/Task 1.1/1.1.1 Architecture and requirements - Cards.md",
     "GPT - AWS Generative AI/Domain 1/Task 1.6",
     "GPT - AWS Generative AI/Domain 1/Task 1.5",
     "GPT - AWS Generative AI/Domain 1/Task 1.4",

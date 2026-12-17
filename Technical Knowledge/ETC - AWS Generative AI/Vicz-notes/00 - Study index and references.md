@@ -6,7 +6,7 @@ Open a topic and use **Spaced Repetition: Cram Flashcards in this note**.
 - [[02 - AWS AI services]] — 21 cards
 - [[03 - Bedrock essentials and APIs]] — 32 cards
 - [[04 - RAG and Knowledge Bases]] — 31 cards
-- [[05 - Databases and retrieval architecture]] — 27 cards
+- [[05.0 - Databases and retrieval architecture]] — 27 cards
 - [[06 - Agents, orchestration and MCP]] — 26 cards
 - [[07 - Evaluation and observability]] — 29 cards
 - [[08 - Security, privacy and governance]] — 33 cards
